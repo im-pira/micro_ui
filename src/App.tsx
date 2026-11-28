@@ -32,6 +32,7 @@ import ComparisonSlider from "./experiments/comparison-slider/ComparisonSlider";
 import PixelButton from "./experiments/pixel-button/pixelButton";
 import KoiPond from "./experiments/koi-pond/KoiPond";
 import DustyDelete from "./experiments/dusty-delete/DustyDelete";
+import CopyComponent from "./experiments/copy-component/CopyComponent";
 
 function App() {
   return (
@@ -165,6 +166,10 @@ function App() {
         <Route
           path="/experiments/dusty-delete"
           element={<DustyDelete />}
+        />
+        <Route
+          path="/experiments/copy-component"
+          element={<CopyComponent />}
         />
       </Routes>
     </BrowserRouter>

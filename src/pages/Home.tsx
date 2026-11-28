@@ -33,6 +33,7 @@ const experiments = [
   ["30", "Pixel Button", "/experiments/pixel-button"],
   ["31", "Koi Pond", "/experiments/koi-pond"],
   ["32", "Dusty Delete", "/experiments/dusty-delete"],
+  ["33", "Copy Component", "/experiments/copy-component"],
 ];
 
 export default function Home() {
