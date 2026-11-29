@@ -1,164 +1,172 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+
+type Phase = "idle" | "broken" | "linked";
 
 type CopyComponentProps = {
     text?: string;
     label?: string;
     copiedLabel?: string;
+    /** ms the "Copied" state stays before rolling back */
     resetAfter?: number;
+    successColor?: string;
 };
 
-// each face of the cube is rotated around the X axis and pushed out by half the height (h-7 = 28px → 14px)
-const FACES = [
-    "[transform:rotateX(0deg)_translateZ(14px)]",
-    "[transform:rotateX(-90deg)_translateZ(14px)]",
-    "[transform:rotateX(-180deg)_translateZ(14px)]",
-    "[transform:rotateX(-270deg)_translateZ(14px)]",
-];
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+// how long the chain hangs apart before relinking
+const BREAK_MS = 200;
+
+function useWidth<T extends HTMLElement>() {
+    const ref = useRef<T>(null);
+    const [width, setWidth] = useState<number>();
+
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const ro = new ResizeObserver(([entry]) => {
+            setWidth(entry.borderBoxSize?.[0]?.inlineSize ?? el.offsetWidth);
+        });
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+
+    return [ref, width] as const;
+}
+
+async function copyToClipboard(text: string) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return ok;
+    }
+}
 
 export default function CopyComponent({
     text = "https://example.com/invite/abc123",
     label = "Copy link",
     copiedLabel = "Copied",
-    resetAfter = 2000,
+    resetAfter = 1600,
+    successColor = "#16a34a",
 }: CopyComponentProps) {
-    // every state change = one 90° roll forward; odd turns = "Copied"
-    const [turns, setTurns] = useState(0);
-    const [broken, setBroken] = useState(false);
-    const resetTimer = useRef<number | null>(null);
-    const breakTimer = useRef<number | null>(null);
+    const [phase, setPhase] = useState<Phase>("idle");
+    const timers = useRef<number[]>([]);
+    const [measureRef, width] = useWidth<HTMLSpanElement>();
+    const reduce = useReducedMotion();
 
-    const copied = turns % 2 === 1;
-
-    useEffect(() => {
-        return () => {
-            if (resetTimer.current) window.clearTimeout(resetTimer.current);
-            if (breakTimer.current) window.clearTimeout(breakTimer.current);
-        };
-    }, []);
-
-    const copyToClipboard = async () => {
-        try {
-            await navigator.clipboard.writeText(text);
-        } catch {
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.className = "fixed opacity-0";
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-        }
+    const clearTimers = () => {
+        timers.current.forEach(window.clearTimeout);
+        timers.current = [];
     };
+    useEffect(() => clearTimers, []);
 
     const handleClick = async () => {
-        await copyToClipboard();
+        if (!(await copyToClipboard(text))) return;
+        clearTimers();
 
-        if (!copied) {
-            setTurns((t) => t + 1);
-            setBroken(true);
-            if (breakTimer.current) window.clearTimeout(breakTimer.current);
-            breakTimer.current = window.setTimeout(() => setBroken(false), 200);
+        if (reduce) {
+            setPhase("linked");
+        } else {
+            // snap apart, hang for a beat, then relink
+            setPhase("broken");
+            timers.current.push(window.setTimeout(() => setPhase("linked"), BREAK_MS));
         }
-
-        // roll back to "Copy link" after a delay (restarts if clicked again)
-        if (resetTimer.current) window.clearTimeout(resetTimer.current);
-        resetTimer.current = window.setTimeout(() => {
-            setTurns((t) => (t % 2 === 1 ? t + 1 : t));
-        }, resetAfter);
+        timers.current.push(
+            window.setTimeout(() => setPhase("idle"), BREAK_MS + resetAfter)
+        );
     };
 
-    const ease = "ease-[cubic-bezier(.34,1.35,.64,1)]";
+    const done = phase !== "idle";
+    const current = done ? copiedLabel : label;
+    // colour only lands once the chain has relinked
+    const tint = phase === "linked" ? successColor : undefined;
 
     return (
         <div className="flex min-h-screen w-full items-center justify-center bg-[#0a0a0a] font-sans">
-            <button
+            <motion.button
                 type="button"
                 onClick={handleClick}
-                aria-label={copied ? copiedLabel : label}
-                className="inline-flex cursor-pointer items-center gap-2.5 rounded-[18px] border border-white/5 bg-[#1a1a1a] px-5 py-3.5 outline-none transition-[background-color,box-shadow,transform] duration-200 ease-out [-webkit-tap-highlight-color:transparent] hover:bg-[#212121] focus-visible:ring-[3px] focus-visible:ring-white/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a] active:scale-[0.97]"
+                whileTap={reduce ? undefined : { scale: 0.96 }}
+                animate={{ width: width ?? "auto" }}
+                transition={{ duration: 0.3, ease: EASE_OUT }}
+                style={{ color: tint }}
+                className="relative h-11 cursor-pointer overflow-hidden rounded-xl bg-[#1c1c1c] text-[15px] font-medium tracking-tight text-neutral-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07),inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.6),0_6px_16px_-4px_rgba(0,0,0,0.5)] outline-none transition-[background-color,color] duration-200 [-webkit-tap-highlight-color:transparent] before:pointer-events-none before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/[0.05] before:to-transparent hover:bg-[#262626] focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
             >
-                {/* chain icon */}
-                <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className={`shrink-0 overflow-visible transition-[transform,color] ${ease} motion-reduce:transition-colors ${
-                        broken
-                            ? "-rotate-[25deg] scale-90 duration-200"
-                            : "rotate-0 scale-100 duration-700"
-                    } ${copied ? "text-green-400" : "text-neutral-200"}`}
+                <span
+                    ref={measureRef}
+                    className="relative flex h-full w-max items-center gap-2 pl-3.5 pr-4"
                 >
-                    <path
-                        d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
-                        className={`transition-transform ${ease} motion-reduce:transition-none ${
-                            broken
-                                ? "translate-x-[3px] -translate-y-[3px] duration-200"
-                                : "translate-x-0 translate-y-0 duration-700"
-                        }`}
-                    />
-                    <path
-                        d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-                        className={`transition-transform ${ease} motion-reduce:transition-none ${
-                            broken
-                                ? "-translate-x-[3px] translate-y-[3px] duration-200"
-                                : "translate-x-0 translate-y-0 duration-700"
-                        }`}
-                    />
-                </svg>
+                    <ChainIcon broken={phase === "broken"} />
 
-                {/* label area */}
-                <span className="relative grid h-7 text-lg font-medium leading-7 tracking-[-0.01em] [perspective:600px]">
-                    {/* invisible sizers: animate the pill width */}
-                    <span
-                        aria-hidden="true"
-                        className={`invisible col-start-1 row-start-1 overflow-hidden whitespace-nowrap transition-[max-width] duration-500 ease-[cubic-bezier(.65,0,.35,1)] ${
-                            copied ? "max-w-0" : "max-w-[200px]"
-                        }`}
-                    >
-                        {label}
-                    </span>
-                    <span
-                        aria-hidden="true"
-                        className={`invisible col-start-1 row-start-1 overflow-hidden whitespace-nowrap transition-[max-width] duration-500 ease-[cubic-bezier(.65,0,.35,1)] ${
-                            copied ? "max-w-[200px]" : "max-w-0"
-                        }`}
-                    >
-                        {copiedLabel}
-                    </span>
-
-                    {/* the rolling cube */}
-                    <span
-                        aria-hidden="true"
-                        style={{ transform: `rotateX(${turns * 90}deg)` }}
-                        className={`absolute inset-0 [transform-style:preserve-3d] transition-transform duration-700 ${ease} motion-reduce:transition-none`}
-                    >
-                        {FACES.map((face, i) => {
-                            const isCopiedFace = i % 2 === 1;
-                            const isFront = turns % 4 === i;
-                            return (
-                                <span
-                                    key={i}
-                                    className={`absolute left-0 top-0 h-7 whitespace-nowrap [backface-visibility:hidden] transition-opacity duration-500 ${face} ${
-                                        isCopiedFace ? "text-green-400" : "text-neutral-200"
-                                    } ${isFront ? "opacity-100" : "opacity-40"}`}
-                                >
-                                    {isCopiedFace ? copiedLabel : label}
-                                </span>
-                            );
-                        })}
+                    {/* rolling label */}
+                    <span className="relative overflow-hidden">
+                        <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span
+                                key={current}
+                                initial={{ y: "100%", opacity: 0, filter: "blur(2px)" }}
+                                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                                exit={{ y: "-100%", opacity: 0, filter: "blur(2px)" }}
+                                transition={{ duration: reduce ? 0 : 0.3, ease: EASE_OUT }}
+                                className="block whitespace-nowrap"
+                            >
+                                {current}
+                            </motion.span>
+                        </AnimatePresence>
                     </span>
                 </span>
 
                 <span aria-live="polite" className="sr-only">
-                    {copied ? "Link copied to clipboard" : ""}
+                    {done ? "Link copied to clipboard" : ""}
                 </span>
-            </button>
+            </motion.button>
         </div>
+    );
+}
+
+// your original chain break, now inheriting the button colour
+function ChainIcon({ broken }: { broken: boolean }) {
+    const ease = "ease-[cubic-bezier(.34,1.35,.64,1)]";
+
+    return (
+        <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className={`shrink-0 overflow-visible transition-transform ${ease} motion-reduce:transition-none ${broken
+                    ? "-rotate-[25deg] scale-90 duration-200"
+                    : "rotate-0 scale-100 duration-700"
+                }`}
+        >
+            <path
+                d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                className={`transition-transform ${ease} motion-reduce:transition-none ${broken
+                        ? "translate-x-[3px] -translate-y-[3px] duration-200"
+                        : "translate-x-0 translate-y-0 duration-700"
+                    }`}
+            />
+            <path
+                d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                className={`transition-transform ${ease} motion-reduce:transition-none ${broken
+                        ? "-translate-x-[3px] translate-y-[3px] duration-200"
+                        : "translate-x-0 translate-y-0 duration-700"
+                    }`}
+            />
+        </svg>
     );
 }
