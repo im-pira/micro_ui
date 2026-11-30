@@ -34,6 +34,7 @@ import KoiPond from "./experiments/koi-pond/KoiPond";
 import DustyDelete from "./experiments/dusty-delete/DustyDelete";
 import CopyComponent from "./experiments/copy-component/CopyComponent";
 import MetallicLogo from "./experiments/metallic-logo/MetallicLogo";
+import LocationTracking from "./experiments/location-tracking/LocationTracking";
 
 function App() {
   return (
@@ -173,8 +174,8 @@ function App() {
           element={<CopyComponent />}
         />
         <Route
-          path="/experiments/metallic-logo"
-          element={<MetallicLogo />}
+          path="/experiments/location-tracking"
+          element={<LocationTracking />}
         />
       </Routes>
     </BrowserRouter>
