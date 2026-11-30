@@ -33,7 +33,6 @@ import PixelButton from "./experiments/pixel-button/pixelButton";
 import KoiPond from "./experiments/koi-pond/KoiPond";
 import DustyDelete from "./experiments/dusty-delete/DustyDelete";
 import CopyComponent from "./experiments/copy-component/CopyComponent";
-import MetallicLogo from "./experiments/metallic-logo/MetallicLogo";
 import LocationTracking from "./experiments/location-tracking/LocationTracking";
 
 function App() {
