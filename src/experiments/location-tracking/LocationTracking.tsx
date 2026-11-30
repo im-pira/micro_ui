@@ -6,7 +6,7 @@ import AttachmentMenu from "./AttachmentMenu";
 import DurationPicker from "./DurationPicker";
 import LocationCard from "./LocationCard";
 import MapPanel from "./MapPanel";
-import { CENTER, easeOut, formatTime, iconButton, spring } from "./location";
+import { CENTER, easeOut, formatTime, spring } from "./location";
 import type { Mode, Point, Stage } from "./location";
 
 export default function LocationTracking() {
@@ -69,7 +69,7 @@ export default function LocationTracking() {
                             </div>
                         )}
 
-                        <div className="relative rounded-2xl border border-[#dededc] bg-white p-3 shadow-[0_2px_4px_#00000004,0_16px_48px_#00000008]">
+                        <div className="relative rounded-xl border border-[#dededc]/70 bg-white p-2 shadow-[0_1px_2px_#00000004,0_4px_12px_#00000006]">
                             <AnimatePresence mode="popLayout" initial={false}>
                                 {stage !== "idle" && !attached && (
                                     <motion.div
@@ -124,22 +124,22 @@ export default function LocationTracking() {
                                     onChange={e => setMessage(e.target.value)}
                                     onKeyDown={e => e.key === "Enter" && send()}
                                     placeholder="Write a message..."
-                                    className="w-full bg-transparent px-1.5 pb-5 pt-4 text-sm text-neutral-800 outline-none placeholder:text-neutral-400"
+                                    className="block w-full bg-transparent px-1.5 pb-1.5 pt-2 text-[13px]/5 text-neutral-800 outline-none placeholder:text-neutral-400"
                                 />
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1.5">
                                     <button
                                         onClick={() => setStage(stage === "idle" ? "menu" : "idle")}
-                                        className={iconButton}
+                                        className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 active:scale-95"
                                         aria-label="Toggle attachments"
                                     >
                                         <motion.span
                                             animate={{ transform: stage === "idle" || reduced ? "rotate(0deg)" : "rotate(45deg)" }}
                                             transition={spring}
                                         >
-                                            <Plus size={19} strokeWidth={1.8} />
+                                            <Plus size={16} strokeWidth={1.8} />
                                         </motion.span>
                                     </button>
-                                    <span className="select-none text-[11px] text-neutral-400">
+                                    <span className="select-none text-[10px] text-neutral-400">
                                         {attached ? "Location attached" : "Add attachment"}
                                     </span>
                                     <motion.button
@@ -148,9 +148,9 @@ export default function LocationTracking() {
                                         onClick={send}
                                         disabled={!canSend}
                                         aria-label="Send message"
-                                        className="ml-auto flex size-9 cursor-pointer items-center justify-center rounded-lg bg-gradient-to-b from-neutral-700 to-neutral-900 text-white shadow-[inset_0_1px_1px_#ffffff40,0_2px_5px_#00000020] transition-colors disabled:cursor-default disabled:bg-none disabled:bg-neutral-100 disabled:text-neutral-400 disabled:shadow-none"
+                                        className="ml-auto flex size-7 cursor-pointer items-center justify-center rounded-md bg-gradient-to-b from-neutral-700 to-neutral-900 text-white shadow-[inset_0_1px_1px_#ffffff40,0_1px_2px_#00000020] transition-colors disabled:cursor-default disabled:bg-none disabled:bg-neutral-100 disabled:text-neutral-400 disabled:shadow-none"
                                     >
-                                        <Icon name="send" size={20} />
+                                        <Icon name="send" size={16} />
                                     </motion.button>
                                 </div>
                             </motion.div>

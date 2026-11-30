@@ -1,0 +1,795 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 7,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 5.639,
+        "selector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 597.6,
+          "top": -31.75,
+          "right": 1975.8,
+          "bottom": 959.85,
+          "width": 1378.19,
+          "height": 991.61
+        },
+        "containerSelector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 831.1,
+          "top": 201.7,
+          "right": 1678.9,
+          "bottom": 719.8,
+          "width": 847.8,
+          "height": 518.1
+        },
+        "overflow": {
+          "left": 233.5,
+          "right": 296.9,
+          "top": 233.45,
+          "bottom": 240.05
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 597.6,
+          "y": -31.75,
+          "width": 1378.19,
+          "height": 991.61
+        },
+        "firstSeen": 4.028,
+        "lastSeen": 7.25,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          4.028,
+          5.639,
+          7.25
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 8.861,
+        "selector": "#preview > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 773,
+          "top": 67.54,
+          "right": 1783.48,
+          "bottom": 794.58,
+          "width": 1010.48,
+          "height": 727.04
+        },
+        "containerSelector": "#preview > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 944.2,
+          "top": 280.8,
+          "right": 1565.8,
+          "bottom": 576.48,
+          "width": 621.6,
+          "height": 295.68
+        },
+        "overflow": {
+          "left": 171.2,
+          "right": 217.68,
+          "top": 213.26,
+          "bottom": 218.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 773,
+          "y": 67.54,
+          "width": 1010.48,
+          "height": 727.04
+        },
+        "firstSeen": 8.861,
+        "lastSeen": 10.472,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.861,
+          10.472
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 12.083,
+        "selector": "div.mb-3.flex > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 942.4,
+          "top": 67.81,
+          "right": 1756.24,
+          "bottom": 653.37,
+          "width": 813.85,
+          "height": 585.56
+        },
+        "containerSelector": "div.mb-3.flex > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1080.28,
+          "top": 237.68,
+          "right": 1580.92,
+          "bottom": 479.6,
+          "width": 500.64,
+          "height": 241.92
+        },
+        "overflow": {
+          "left": 137.88,
+          "right": 175.32,
+          "top": 169.87,
+          "bottom": 173.77
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 942.4,
+          "y": 67.81,
+          "width": 813.85,
+          "height": 585.56
+        },
+        "firstSeen": 10.472,
+        "lastSeen": 13.694,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          10.472,
+          12.083,
+          13.694
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 4.028,
+        "selector": "#locate > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 984.52,
+          "top": 311.55,
+          "right": 1099.05,
+          "bottom": 336.75,
+          "width": 114.53,
+          "height": 25.2
+        },
+        "containerSelector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Finding you",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 14.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 984.52,
+          "y": 311.55,
+          "width": 114.53,
+          "height": 25.2
+        },
+        "firstSeen": 4.028,
+        "lastSeen": 4.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.028
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 4.028,
+        "selector": "#locate > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 984.52,
+          "top": 346.83,
+          "right": 1058.23,
+          "bottom": 368.67,
+          "width": 73.71,
+          "height": 21.84
+        },
+        "containerSelector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "± 650 m",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 14.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 984.52,
+          "y": 346.83,
+          "width": 73.71,
+          "height": 21.84
+        },
+        "firstSeen": 4.028,
+        "lastSeen": 4.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.028
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 4.028,
+        "selector": "div.absolute.inset-x-3 > button:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1011.61,
+          "top": 608.91,
+          "right": 1174.12,
+          "bottom": 634.11,
+          "width": 162.51,
+          "height": 25.2
+        },
+        "containerSelector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Request location",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 14.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1011.61,
+          "y": 608.91,
+          "width": 162.51,
+          "height": 25.2
+        },
+        "firstSeen": 4.028,
+        "lastSeen": 4.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.028
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 4.028,
+        "selector": "div.absolute.inset-x-3 > button:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1338.95,
+          "top": 608.91,
+          "right": 1441.53,
+          "bottom": 634.11,
+          "width": 102.58,
+          "height": 25.2
+        },
+        "containerSelector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Locating...",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 14.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1338.95,
+          "y": 608.91,
+          "width": 102.58,
+          "height": 25.2
+        },
+        "firstSeen": 4.028,
+        "lastSeen": 4.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.028
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 4.028,
+        "selector": "button.flex.w-full",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 1153.49,
+          "top": 691.23,
+          "right": 1391.76,
+          "bottom": 713.07,
+          "width": 238.27,
+          "height": 21.84
+        },
+        "containerSelector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Choose a different location",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 14.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1153.49,
+          "y": 691.23,
+          "width": 238.27,
+          "height": 21.84
+        },
+        "firstSeen": 4.028,
+        "lastSeen": 4.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.028
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 4.028,
+        "selector": "#locate > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 999.64,
+          "top": 805.47,
+          "right": 1128.76,
+          "bottom": 825.63,
+          "width": 129.12,
+          "height": 20.16
+        },
+        "containerSelector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1)",
+        "text": "Add attachment",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 14.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 999.64,
+          "y": 805.47,
+          "width": 129.12,
+          "height": 20.16
+        },
+        "firstSeen": 4.028,
+        "lastSeen": 4.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.028
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 4.028,
+        "selector": "#locate > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1) > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 754.05,
+          "top": 100.05,
+          "right": 1804.26,
+          "bottom": 855.67,
+          "width": 1050.2,
+          "height": 755.62
+        },
+        "containerSelector": "#locate > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 944.2,
+          "top": 277.95,
+          "right": 1565.8,
+          "bottom": 672.75,
+          "width": 621.6,
+          "height": 394.8
+        },
+        "overflow": {
+          "left": 190.15,
+          "right": 238.46,
+          "top": 177.9,
+          "bottom": 182.92
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 754.05,
+          "y": 100.05,
+          "width": 1050.2,
+          "height": 755.62
+        },
+        "firstSeen": 4.028,
+        "lastSeen": 4.028,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.028
+        ]
+      }
+    ],
+    "duration": 14.5,
+    "samples": [
+      0.806,
+      2.417,
+      4.028,
+      5.639,
+      7.25,
+      8.861,
+      10.472,
+      12.083,
+      13.694
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 10,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.42:1; WCAG AA requires 4.5:1.",
+        "text": "Locating...",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(207,219,217)",
+        "ratio": 1.42,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(94,94,94)",
+        "large": false,
+        "selector": "main > div > section:nth-of-type(3) > div > div > div > div > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(4) > button:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1234.8399658203125,
+          "y": 592.1073608398438,
+          "width": 310.800048828125,
+          "height": 60.48004150390625
+        },
+        "time": 4.028,
+        "times": [
+          4.028
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.68:1; WCAG AA requires 4.5:1.",
+        "text": "Meet me here.",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(158,158,158)",
+        "ratio": 2.68,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(54,54,54)",
+        "large": false,
+        "selector": "main > div > section:nth-of-type(6) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1369.5859375,
+          "y": 641.494384765625,
+          "width": 204.332763671875,
+          "height": 65.419189453125
+        },
+        "time": 10.472,
+        "times": [
+          10.472
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.806,
+      4.028,
+      7.25,
+      10.472,
+      13.694
+    ],
+    "checked": 35,
+    "passed": 33
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 23 text elements stay under it for 0.5 s or more, the smallest \"Add attachment\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Add attachment",
+        "selector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 882.91,
+          "y": 884.26,
+          "width": 120.67,
+          "height": 18.84
+        },
+        "time": 4,
+        "times": [
+          0.375,
+          1.625,
+          1.625,
+          1.75,
+          1.75,
+          2.75,
+          2.75,
+          2.75,
+          2.75,
+          2.75,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          7.625,
+          7.625,
+          7.625,
+          10.5,
+          10.5,
+          10.5,
+          10.5
+        ],
+        "fontPx": 15.7,
+        "floorPx": 28,
+        "seconds": 3.75,
+        "elements": [
+          {
+            "selector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Add attachment",
+            "fontPx": 15.7,
+            "time": 4,
+            "seconds": 3.75
+          },
+          {
+            "selector": "#idle > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Add attachment",
+            "fontPx": 16.8,
+            "time": 0.375,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#menu > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Add attachment",
+            "fontPx": 16.8,
+            "time": 1.625,
+            "seconds": 1.25
+          },
+          {
+            "selector": "#locate > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Add attachment",
+            "fontPx": 16.8,
+            "time": 2.75,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#preview > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Location attached",
+            "fontPx": 16.8,
+            "time": 7.625,
+            "seconds": 3
+          },
+          {
+            "selector": "#sent > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Add attachment",
+            "fontPx": 16.8,
+            "time": 10.5,
+            "seconds": 4
+          },
+          {
+            "selector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2)",
+            "text": "Drag the pin or tap the map",
+            "fontPx": 17.27,
+            "time": 4,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2)",
+            "text": "Selected location",
+            "fontPx": 17.27,
+            "time": 4,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.mb-3.flex > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2)",
+            "text": "Westbrook · Pinned location",
+            "fontPx": 18.12,
+            "time": 10.5,
+            "seconds": 4
+          },
+          {
+            "selector": "#locate > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2)",
+            "text": "± 650 m",
+            "fontPx": 18.48,
+            "time": 2.75,
+            "seconds": 1.375
+          },
+          {
+            "selector": "button.flex.w-full",
+            "text": "Choose a different location",
+            "fontPx": 18.48,
+            "time": 2.75,
+            "seconds": 1.375
+          },
+          {
+            "selector": "#preview > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(2)",
+            "text": "Westbrook · Pinned location",
+            "fontPx": 18.48,
+            "time": 7.625,
+            "seconds": 3
+          },
+          {
+            "selector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "Choose a location",
+            "fontPx": 18.84,
+            "time": 4,
+            "seconds": 3.75
+          },
+          {
+            "selector": "p.truncate.text-xs",
+            "text": "Hawthorne Avenue, Westbrook",
+            "fontPx": 18.84,
+            "time": 4,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.max-w-full.w-\\[560px\\] > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > button:nth-of-type(1)",
+            "text": "Confirm location",
+            "fontPx": 18.84,
+            "time": 4,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.grid.grid-cols-3 > button:nth-of-type(3)",
+            "text": "Location",
+            "fontPx": 20.16,
+            "time": 1.625,
+            "seconds": 1.25
+          },
+          {
+            "selector": "div.grid.grid-cols-3 > button:nth-of-type(1)",
+            "text": "Media",
+            "fontPx": 20.16,
+            "time": 1.75,
+            "seconds": 1
+          },
+          {
+            "selector": "div.grid.grid-cols-3 > button:nth-of-type(2)",
+            "text": "Document",
+            "fontPx": 20.16,
+            "time": 1.75,
+            "seconds": 1
+          },
+          {
+            "selector": "#locate > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "Finding you",
+            "fontPx": 20.16,
+            "time": 2.75,
+            "seconds": 1.375
+          },
+          {
+            "selector": "div.absolute.inset-x-3 > button:nth-of-type(1)",
+            "text": "Request location",
+            "fontPx": 20.16,
+            "time": 2.75,
+            "seconds": 1.375
+          },
+          {
+            "selector": "div.mb-3.flex > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "Warren Street",
+            "fontPx": 21.42,
+            "time": 10.5,
+            "seconds": 4
+          },
+          {
+            "selector": "#preview > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "Warren Street",
+            "fontPx": 21.84,
+            "time": 7.625,
+            "seconds": 3
+          },
+          {
+            "selector": "div.max-w-\\[85\\%\\].break-words",
+            "text": "Meet me here.",
+            "fontPx": 23.07,
+            "time": 10.5,
+            "seconds": 4
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 116
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
