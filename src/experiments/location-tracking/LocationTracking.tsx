@@ -1,272 +1,163 @@
-
-"use client";
-
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, X, Images, Files, MapPin, Send, LocateFixed } from "lucide-react";
-
-type Stage = "idle" | "menu" | "location" | "preview";
-type Mode = "request" | "share";
-
-const spring = { type: "spring", stiffness: 350, damping: 30 } as const;
-
-const animation = {
-    initial: { opacity: 0, y: 12, scale: 0.95, filter: "blur(5px)" },
-    animate: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" },
-    exit: { opacity: 0, y: 8, scale: 0.95, filter: "blur(5px)" },
-    transition: spring,
-};
-
-const items = [
-    { label: "Photos & videos", icon: Images },
-    { label: "Files", icon: Files },
-    { label: "Location", icon: MapPin },
-];
+import { useCallback, useState } from "react";
+import { AnimatePresence, LayoutGroup, motion, MotionConfig, useReducedMotion } from "framer-motion";
+import { Plus } from "lucide-react";
+import Icon from "./AttachmentIcon";
+import AttachmentMenu from "./AttachmentMenu";
+import DurationPicker from "./DurationPicker";
+import LocationCard from "./LocationCard";
+import MapPanel from "./MapPanel";
+import { CENTER, easeOut, formatTime, iconButton, spring } from "./location";
+import type { Mode, Point, Stage } from "./location";
 
 export default function LocationTracking() {
     const [stage, setStage] = useState<Stage>("idle");
-    const [mode, setMode] = useState<Mode>("request");
-    const [sent, setSent] = useState<Mode | null>(null);
+    const [mode, setMode] = useState<Mode>("pin");
+    const [point, setPoint] = useState<Point>(CENTER);
     const [message, setMessage] = useState("");
+    const [until, setUntil] = useState("");
+    const [sent, setSent] = useState<{
+        mode: Mode | null; point: Point; until: string; message: string;
+    } | null>(null);
 
-    const select = (type: Mode) => {
+    const reduced = useReducedMotion();
+    const picker = stage === "picker";
+    const mapOpen = picker || stage === "location";
+    const attached = stage === "preview";
+    const canSend = attached || Boolean(message.trim());
+    const showSent = sent && stage === "idle";
+
+    const openPicker = useCallback(() => setStage("picker"), []);
+    const close = useCallback(() => setStage("idle"), []);
+
+    function attach(type: Mode) {
         setMode(type);
         setStage("preview");
-    };
+    }
 
-    const send = () => {
-        setSent(mode);
+    function send() {
+        if (!canSend) return;
+        setSent({ mode: attached ? mode : null, point, until, message: message.trim() });
         setStage("idle");
         setMessage("");
-    };
+    }
 
     return (
-        <div className="flex min-h-dvh w-full items-center justify-center overflow-hidden bg-[#0a0a0a] p-6">
-            <motion.div layout className="flex min-h-[380px] w-full max-w-[380px] flex-col justify-end gap-3">
+        <MotionConfig reducedMotion="user" transition={{ layout: spring }}>
+            <LayoutGroup>
+                <div className="flex min-h-dvh w-full items-center justify-center bg-[#f5f5f4] px-5 py-12 font-sans text-neutral-900">
+                    <motion.div
+                        layout
+                        layoutDependency={stage}
+                        className={`max-w-full ${picker ? "w-[560px]" : "w-[390px]"}`}
+                    >
+                        {showSent && (
+                            <div className="mb-3 flex flex-col items-end gap-2">
+                                {sent.mode && (
+                                    <LocationCard mode={sent.mode} point={sent.point} until={sent.until} sent />
+                                )}
+                                {sent.message && (
+                                    <motion.div
+                                        key={sent.message}
+                                        initial={{ opacity: 0, transform: reduced ? "none" : "translateY(6px)" }}
+                                        animate={{ opacity: 1, transform: "none" }}
+                                        transition={{ duration: .18, ease: easeOut }}
+                                        className="max-w-[85%] break-words rounded-xl bg-neutral-800 px-4 py-2.5 text-sm text-white"
+                                    >
+                                        {sent.message}
+                                    </motion.div>
+                                )}
+                            </div>
+                        )}
 
-                <AnimatePresence mode="popLayout">
-                    {sent && (
-                        <motion.div {...animation} layout key="sent" className="self-end">
-                            <LocationCard mode={sent} sent />
-                        </motion.div>
-                    )}
+                        <div className="relative rounded-2xl border border-[#dededc] bg-white p-3 shadow-[0_2px_4px_#00000004,0_16px_48px_#00000008]">
+                            <AnimatePresence mode="popLayout" initial={false}>
+                                {stage !== "idle" && !attached && (
+                                    <motion.div
+                                        key={mapOpen ? "map" : stage}
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        exit={{ opacity: 0, pointerEvents: "none" }}
+                                        transition={{ duration: .16, ease: easeOut }}
+                                    >
+                                        {stage === "menu" && (
+                                            <AttachmentMenu onLocation={() => {
+                                                setPoint(CENTER);
+                                                setStage("location");
+                                            }} />
+                                        )}
+                                        {mapOpen && (
+                                            <MapPanel
+                                                picker={picker}
+                                                point={point}
+                                                onChange={setPoint}
+                                                onExpand={openPicker}
+                                                onClose={picker ? () => setStage("location") : close}
+                                                onRequest={() => attach("request")}
+                                                onLive={() => setStage("duration")}
+                                                onConfirm={() => attach("pin")}
+                                            />
+                                        )}
+                                        {stage === "duration" && (
+                                            <DurationPicker
+                                                onClose={() => setStage("location")}
+                                                onConfirm={(minutes) => {
+                                                    setUntil(formatTime(Date.now() + minutes * 60000));
+                                                    attach("live");
+                                                }}
+                                            />
+                                        )}
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
 
-                    {stage === "menu" && (
-                        <motion.div {...animation} key="menu"
-                            className="w-[210px] origin-bottom-left rounded-2xl border border-white/10 bg-[#18181b] p-1.5 shadow-2xl">
-                            {items.map(({ label, icon: Icon }, i) => (
-                                <motion.button key={label}
-                                    initial={{ opacity: 0, x: -8 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.045 }}
-                                    whileTap={{ scale: 0.96 }}
-                                    disabled={label !== "Location"}
-                                    onClick={() => setStage("location")}
-                                    className="flex w-full items-center gap-3 rounded-xl p-2 text-sm text-zinc-300 hover:bg-white/[0.06] disabled:opacity-50">
-                                    <span className="grid size-8 place-items-center rounded-lg bg-white/[0.06]">
-                                        <Icon size={16} strokeWidth={1.6} />
+                            {attached && (
+                                <LocationCard
+                                    mode={mode} point={point} until={until}
+                                    onRemove={close}
+                                    onEdit={mode === "pin" ? openPicker : undefined}
+                                />
+                            )}
+
+                            <motion.div layout="position" layoutDependency={stage}>
+                                <input
+                                    value={message}
+                                    onChange={e => setMessage(e.target.value)}
+                                    onKeyDown={e => e.key === "Enter" && send()}
+                                    placeholder="Write a message..."
+                                    className="w-full bg-transparent px-1.5 pb-5 pt-4 text-sm text-neutral-800 outline-none placeholder:text-neutral-400"
+                                />
+                                <div className="flex items-center gap-2">
+                                    <button
+                                        onClick={() => setStage(stage === "idle" ? "menu" : "idle")}
+                                        className={iconButton}
+                                        aria-label="Toggle attachments"
+                                    >
+                                        <motion.span
+                                            animate={{ transform: stage === "idle" || reduced ? "rotate(0deg)" : "rotate(45deg)" }}
+                                            transition={spring}
+                                        >
+                                            <Plus size={19} strokeWidth={1.8} />
+                                        </motion.span>
+                                    </button>
+                                    <span className="select-none text-[11px] text-neutral-400">
+                                        {attached ? "Location attached" : "Add attachment"}
                                     </span>
-                                    {label}
-                                </motion.button>
-                            ))}
-                        </motion.div>
-                    )}
-
-                    {stage === "location" && (
-                        <motion.div {...animation} key="location"
-                            className="overflow-hidden rounded-[22px] border border-white/10 bg-[#141416]">
-                            <div className="relative">
-                                <LocationMap scanning />
-
-                                <div className="absolute left-4 top-4">
-                                    <div className="flex items-center gap-2 text-sm text-zinc-200">
-                                        <LocateFixed size={14} className="text-violet-400" />
-                                        Finding you
-                                    </div>
-                                    <p className="mt-1 text-xs text-zinc-500">Approximate location</p>
-                                </div>
-
-                                <CloseButton onClick={() => setStage("idle")} />
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-2 p-2.5">
-                                <motion.button whileTap={{ scale: 0.95 }}
-                                    onClick={() => select("request")}
-                                    className="rounded-xl border border-white/10 bg-white/5 py-3 text-xs text-zinc-300 hover:bg-white/10">
-                                    Request location
-                                </motion.button>
-
-                                <motion.button whileTap={{ scale: 0.95 }}
-                                    onClick={() => select("share")}
-                                    className="rounded-xl bg-zinc-100 py-3 text-xs font-medium text-black hover:bg-white">
-                                    Share location
-                                </motion.button>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-
-                {/* Composer */}
-                <motion.div layout transition={spring}
-                    className="overflow-hidden rounded-[26px] border border-white/10 bg-[#171719] shadow-xl">
-
-                    <AnimatePresence initial={false}>
-                        {stage === "preview" && (
-                            <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={spring}
-                                className="overflow-hidden">
-                                <div className="p-2.5 pb-0">
-                                    <LocationCard mode={mode} onRemove={() => setStage("idle")} />
+                                    <motion.button
+                                        whileTap={reduced ? undefined : { scale: .96 }}
+                                        transition={{ duration: .12, ease: easeOut }}
+                                        onClick={send}
+                                        disabled={!canSend}
+                                        aria-label="Send message"
+                                        className="ml-auto flex size-9 cursor-pointer items-center justify-center rounded-lg bg-gradient-to-b from-neutral-700 to-neutral-900 text-white shadow-[inset_0_1px_1px_#ffffff40,0_2px_5px_#00000020] transition-colors disabled:cursor-default disabled:bg-none disabled:bg-neutral-100 disabled:text-neutral-400 disabled:shadow-none"
+                                    >
+                                        <Icon name="send" size={20} />
+                                    </motion.button>
                                 </div>
                             </motion.div>
-                        )}
-                    </AnimatePresence>
-
-                    <motion.div layout="position" className="flex items-center gap-3 p-2.5">
-                        <motion.button
-                            animate={{ rotate: ["menu", "location"].includes(stage) ? 45 : 0 }}
-                            transition={spring}
-                            whileTap={{ scale: 0.85 }}
-                            onClick={() => setStage(stage === "idle" ? "menu" : "idle")}
-                            aria-label="Toggle attachments"
-                            className="grid size-9 shrink-0 place-items-center rounded-full bg-white/5 text-zinc-400 hover:bg-white/10">
-                            <Plus size={21} strokeWidth={1.6} />
-                        </motion.button>
-
-                        <input
-                            value={message}
-                            onChange={(e) => setMessage(e.target.value)}
-                            placeholder={stage === "preview" ? "Add a comment..." : "Message"}
-                            className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-zinc-600"
-                        />
-
-                        <motion.button whileTap={{ scale: 0.85 }}
-                            onClick={send}
-                            disabled={stage !== "preview"}
-                            aria-label="Send location"
-                            className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-black transition-colors disabled:bg-white/5 disabled:text-zinc-600">
-                            <Send size={16} />
-                        </motion.button>
+                        </div>
                     </motion.div>
-                </motion.div>
-            </motion.div>
-        </div>
-    );
-}
-
-function LocationCard({ mode, sent, onRemove }: {
-    mode: Mode;
-    sent?: boolean;
-    onRemove?: () => void;
-}) {
-    const request = mode === "request";
-
-    return (
-        <motion.div layout transition={spring}
-            className="w-[240px] max-w-full overflow-hidden rounded-2xl border border-white/10 bg-[#1c1c20]">
-            <div className="relative">
-                <LocationMap compact />
-                {onRemove && <CloseButton onClick={onRemove} />}
-            </div>
-
-            <div className="space-y-1 px-3.5 py-3">
-                <p className="text-sm font-medium text-zinc-200">
-                    {sent
-                        ? request ? "Location requested" : "Location shared"
-                        : request ? "Request location" : "Share location"}
-                </p>
-
-                <p className="text-xs text-zinc-500">
-                    {sent
-                        ? request ? "Waiting for a response..." : "Current location"
-                        : request ? "Ask them to share their location" : "Send your current location"}
-                </p>
-            </div>
-        </motion.div>
-    );
-}
-
-function LocationMap({ compact = false, scanning = false }: {
-    compact?: boolean;
-    scanning?: boolean;
-}) {
-    return (
-        <div className={`relative isolate overflow-hidden bg-[#151518] ${compact ? "h-28" : "h-56"}`}>
-            <motion.svg
-                initial={{ scale: 1.15 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 1.5, ease: "easeOut" }}
-                viewBox="0 0 380 240"
-                preserveAspectRatio="xMidYMid slice"
-                className="absolute inset-0 size-full">
-
-                <g transform="rotate(-28 190 120)">
-                    {Array.from({ length: 81 }, (_, i) => (
-                        <rect key={i}
-                            x={(i % 9) * 65 - 130}
-                            y={Math.floor(i / 9) * 43 - 90}
-                            width="56" height="34" rx="3"
-                            fill="#202024" stroke="#303036"
-                        />
-                    ))}
-                    <path d="M-150 125H550 M195-150V400"
-                        stroke="#3a3a42" strokeWidth="8" />
-                </g>
-
-                <path d="M-20 230Q140 80 400 65"
-                    fill="none" stroke="#36363e" strokeWidth="10" />
-            </motion.svg>
-
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/30" />
-
-            <div className="absolute inset-0 grid place-items-center">
-                <motion.div
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={spring}
-                    className={`relative grid place-items-center rounded-full border border-violet-400/30 bg-violet-500/10 ${
-                        compact ? "size-12 border-dashed" : "size-32"
-                    }`}>
-
-                    {scanning && (
-                        <>
-                            {[0, 1, 2].map((i) => (
-                                <motion.div key={i}
-                                    animate={{ scale: [0.2, 1.4], opacity: [0.6, 0] }}
-                                    transition={{ duration: 3, delay: i, repeat: Infinity, ease: "easeOut" }}
-                                    className="absolute inset-0 rounded-full border border-violet-400/40"
-                                />
-                            ))}
-
-                            <motion.div
-                                animate={{ rotate: 360 }}
-                                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                                className="absolute inset-0 rounded-full bg-[conic-gradient(transparent_65%,rgba(167,139,250,0.25))]"
-                            />
-                        </>
-                    )}
-
-                    <motion.div
-                        animate={{ boxShadow: ["0 0 8px #a78bfa55", "0 0 24px #a78bfa99", "0 0 8px #a78bfa55"] }}
-                        transition={{ duration: 2.5, repeat: Infinity }}
-                        className="relative z-10 size-3 rounded-full border-2 border-violet-200 bg-violet-400"
-                    />
-                </motion.div>
-            </div>
-        </div>
-    );
-}
-
-function CloseButton({ onClick }: { onClick: () => void }) {
-    return (
-        <motion.button whileTap={{ scale: 0.85 }}
-            onClick={onClick}
-            aria-label="Close"
-            className="absolute right-3 top-3 grid size-7 place-items-center rounded-full border border-white/10 bg-black/40 text-zinc-400 backdrop-blur-lg hover:text-white">
-            <X size={14} />
-        </motion.button>
+                </div>
+            </LayoutGroup>
+        </MotionConfig>
     );
 }
