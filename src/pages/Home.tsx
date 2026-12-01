@@ -35,6 +35,7 @@ const experiments = [
   ["32", "Dusty Delete", "/experiments/dusty-delete"],
   ["33", "Copy Component", "/experiments/copy-component"],
   ["34", "Location Tracking", "/experiments/location-tracking"],
+  ["35", "Retro Skeuomo", "/experiments/retro-skeuomo"],
 ];
 
 export default function Home() {

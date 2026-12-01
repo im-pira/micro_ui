@@ -34,6 +34,7 @@ import KoiPond from "./experiments/koi-pond/KoiPond";
 import DustyDelete from "./experiments/dusty-delete/DustyDelete";
 import CopyComponent from "./experiments/copy-component/CopyComponent";
 import LocationTracking from "./experiments/location-tracking/LocationTracking";
+import RetroSkeuomo from "./experiments/retro-skeuomo/RetroSkeuomo";
 
 function App() {
   return (
@@ -175,6 +176,10 @@ function App() {
         <Route
           path="/experiments/location-tracking"
           element={<LocationTracking />}
+        />
+        <Route
+          path="/experiments/retro-skeuomo"
+          element={<RetroSkeuomo />}
         />
       </Routes>
     </BrowserRouter>
