@@ -1,7 +1,1 @@
-import RetroSkeuomo from "./RetroSkeuomo";
-
-export default function Page() {
-    return (
-        <RetroSkeuomo/>
-    )
-}
+export { default } from "./RetroSkeuomo";
