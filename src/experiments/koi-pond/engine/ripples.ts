@@ -4,7 +4,7 @@ const RIPPLE_DURATION = 1.8;
 const RIPPLE_SPEED = 65;
 const MAX_RIPPLES = 40;
 
-export function createRipple(
+function createRipple(
   position: Point,
   intensity = 1
 ): Ripple {

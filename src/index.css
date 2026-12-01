@@ -1,7 +1,5 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Doppio+One&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Barriecito&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@1,400&display=swap");
 
@@ -29,10 +27,6 @@ body {
 body {
   margin: 0;
   background: #f3f3f3;
-}
-
-.font-black-ops {
-  font-family: "Black Ops One", system-ui;
 }
 
 @keyframes voiceBar {
@@ -78,14 +72,12 @@ body {
 
 .heart-fill,
 .heart-light,
-.heart-sheen,
 .heart-outline {
   shape-rendering: geometricPrecision;
 }
 
 .heart-fill,
-.heart-light,
-.heart-sheen {
+.heart-light {
   opacity: 0;
   transition: opacity 240ms ease;
 }
@@ -128,8 +120,7 @@ body {
 }
 
 .love-toggle.active .heart-fill,
-.love-toggle.active .heart-light,
-.love-toggle.active .heart-sheen {
+.love-toggle.active .heart-light {
   opacity: 1;
 }
 
@@ -149,11 +140,6 @@ body {
 
 .love-toggle:focus-visible {
   outline: none;
-}
-@keyframes playerDialSpin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 .dial {
   isolation: isolate;
