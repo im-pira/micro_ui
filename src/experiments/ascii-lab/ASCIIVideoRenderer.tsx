@@ -128,22 +128,18 @@ export default function ASCIIVideoRenderer({
         };
 
         const runCycle = () => {
-            // fish/smoke moving normally
             fadeTimer = window.setTimeout(() => {
                 overlay.style.transition = "opacity 2.5s ease-in-out";
                 overlay.style.opacity = "1";
             }, 3500);
 
-            // fully faded
             cycleTimer = window.setTimeout(() => {
                 video.pause();
 
-                // pure white for 2 seconds
                 whiteTimer = window.setTimeout(() => {
                     video.currentTime = 0;
                     video.play().catch(() => {});
 
-                    // let first frames decode behind white
                     window.setTimeout(() => {
                         overlay.style.transition = "opacity 700ms ease-out";
                         overlay.style.opacity = "0";
@@ -161,12 +157,10 @@ export default function ASCIIVideoRenderer({
             resize();
             draw();
 
-            // start hidden so first decoded frames never jerk on screen
             overlay.style.opacity = "1";
 
             await video.play().catch(() => {});
 
-            // warm up video before revealing it
             window.setTimeout(() => {
                 overlay.style.transition = "opacity 700ms ease-out";
                 overlay.style.opacity = "0";

@@ -30,31 +30,26 @@ export default function Shapes() {
           <p className={label}>Texture Overlay</p>
         </div>
 
-        {/* Satin Effect */}
         <div className="flex flex-col items-center">
           <div className="h-40 w-40 rounded-2xl bg-[linear-gradient(155deg,#fafafa_0%,#e3e3e3_24%,#ffffff_40%,#cfcfcf_54%,#f8f8f8_70%,#dedede_100%)] shadow-[0_16px_28px_rgba(0,0,0,.18),inset_3px_3px_5px_rgba(255,255,255,.95),inset_-3px_-3px_6px_rgba(120,120,120,.18)]" />
           <p className={label}>Satin Effect</p>
         </div>
 
-        {/* Frosted plastic */}
         <div className="flex flex-col items-center">
         <div className="h-40 w-40 rounded-2xl border border-white/30 bg-white/5 backdrop-blur-xl shadow-xl" />
           <p className={label}>Frosted Plastic</p>
         </div>
 
-        {/* Frosted Glass */}
         <div className="flex flex-col items-center">
           <div className="h-40 w-40 rounded-2xl bg-[linear-gradient(90deg,#f1f1f1_0%,#dedede_45%,#c8cdd2_100%)] shadow-[0_10px_22px_rgba(0,0,0,.12),inset_1px_1px_2px_rgba(255,255,255,.7)]" />
           <p className={label}>Frosted Glass</p>
         </div>
 
-        {/* Pearlescent Ceramic */}
         <div className="flex flex-col items-center">
           <div className="h-40 w-40 rounded-2xl bg-[radial-gradient(circle_at_28%_22%,#ffffff_0%,#f8f8fb_28%,#e7e9ee_52%,#fdfdfd_72%,#dfe2e7_100%)] shadow-[0_18px_30px_rgba(0,0,0,.17),inset_3px_3px_6px_rgba(255,255,255,.95),inset_-3px_-3px_6px_rgba(120,130,145,.16)]" />
           <p className={label}>Pearlescent Ceramic</p>
         </div>
 
-        {/* Brushed Metallic */}
         <div className="flex flex-col items-center">
           <div className="h-40 w-40 rounded-[28px] border-[3px] border-[#aeb3b8] bg-[linear-gradient(180deg,#c8ccd0_0%,#f7f8f9_32%,#ffffff_48%,#d7dadd_68%,#b8bdc2_100%)] shadow-[0_14px_24px_rgba(0,0,0,.22),inset_0_3px_6px_rgba(255,255,255,.8),inset_0_-4px_8px_rgba(70,80,90,.16)]" />
           <p className={label}>Brushed Metallic</p>

@@ -9,13 +9,11 @@ type CopyComponentProps = {
     text?: string;
     label?: string;
     copiedLabel?: string;
-    /** ms the "Copied" state stays before rolling back */
     resetAfter?: number;
     successColor?: string;
 };
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-// how long the chain hangs apart before relinking
 const BREAK_MS = 200;
 
 function useWidth<T extends HTMLElement>() {
@@ -77,7 +75,6 @@ export default function CopyComponent({
         if (reduce) {
             setPhase("linked");
         } else {
-            // snap apart, hang for a beat, then relink
             setPhase("broken");
             timers.current.push(window.setTimeout(() => setPhase("linked"), BREAK_MS));
         }
@@ -88,7 +85,6 @@ export default function CopyComponent({
 
     const done = phase !== "idle";
     const current = done ? copiedLabel : label;
-    // colour only lands once the chain has relinked
     const tint = phase === "linked" ? successColor : undefined;
 
     return (
@@ -108,7 +104,6 @@ export default function CopyComponent({
                 >
                     <ChainIcon broken={phase === "broken"} />
 
-                    {/* rolling label */}
                     <span className="relative overflow-hidden">
                         <AnimatePresence mode="popLayout" initial={false}>
                             <motion.span
@@ -133,7 +128,6 @@ export default function CopyComponent({
     );
 }
 
-// your original chain break, now inheriting the button colour
 function ChainIcon({ broken }: { broken: boolean }) {
     const ease = "ease-[cubic-bezier(.34,1.35,.64,1)]";
 

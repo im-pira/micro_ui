@@ -33,7 +33,6 @@ export default function WalletHolder() {
         <div className="flex min-h-screen items-center justify-center bg-[#2f382f]">
             <div className="relative h-[285px] w-[320px] rounded-[34px] bg-[#07120f]
 shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_rgba(0,0,0,.72),inset_0_0_0_7px_rgba(24,43,35,.55),inset_12px_0_18px_rgba(0,0,0,.22),inset_-12px_0_18px_rgba(0,0,0,.22),inset_0_-16px_24px_rgba(0,0,0,.44)]">
-                {/* BACK LEATHER */}
                 <div className="pointer-events-none absolute inset-[6px] overflow-hidden rounded-[29px]">
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(13,30,25,.91),rgba(13,30,25,.94)),url('/wallet-holder/leather.png')] bg-cover bg-center" />
 
@@ -46,7 +45,6 @@ shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_
 
                 <div className="pointer-events-none absolute inset-[11px] rounded-[24px] border border-dashed border-[#74847a]/22" />
 
-                {/* CARDS */}
                 {cards.map((card, i) => (
                     <button
                         key={i}
@@ -63,18 +61,15 @@ shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_
                                     : `${card.z} -translate-x-1/2`
                             }`}
                     >
-                        {/* metal shine */}
                         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,transparent_0%,rgba(255,255,255,.025)_30%,rgba(255,255,255,.11)_46%,rgba(255,255,255,.025)_58%,transparent_74%)]" />
 
                         <div className="pointer-events-none absolute inset-[1px] rounded-[12px] border border-white/15 shadow-[inset_0_0_0_1px_rgba(0,0,0,.15)]" />
 
-                        {/* chip */}
                         <div className="pointer-events-none absolute left-5 top-5 h-8 w-10 rounded-md border border-black/20 bg-[linear-gradient(135deg,#d9bf69,#9f7b28,#ead58a)] shadow-[inset_0_1px_1px_rgba(255,255,255,.35)]">
                             <div className="absolute left-1/2 top-0 h-full border-l border-black/20" />
                             <div className="absolute left-0 top-1/2 w-full border-t border-black/20" />
                         </div>
 
-                        {/* contactless */}
                         <div className="pointer-events-none absolute left-[72px] top-[24px] flex gap-[2px]">
                             <span className="h-4 w-2 rounded-r-full border-r border-white/45" />
                             <span className="h-5 w-2 rounded-r-full border-r border-white/35" />
@@ -114,7 +109,6 @@ shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_
                     </button>
                 ))}
 
-                {/* UPPER POCKET */}
                 <div className="pointer-events-none absolute left-[7px] right-[7px] top-[73px] z-[15] h-[52px] overflow-hidden rounded-t-[8px]">
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(14,34,27,.89),rgba(13,31,25,.94)),url('/wallet-holder/leather.png')] bg-cover bg-center" />
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_32%,rgba(255,255,255,.055)_0%,rgba(255,255,255,.02)_36%,transparent_70%)]" />
@@ -123,7 +117,6 @@ shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_
                     <div className="absolute inset-x-[8px] top-[8px] h-[12px] rounded-t-[4px] border-t border-dashed border-[#75867b]/22" />
                 </div>
 
-                {/* MAIN FRONT POCKET */}
                 <div className="pointer-events-none absolute bottom-[7px] left-[7px] right-[7px] z-30 h-[158px] overflow-hidden rounded-t-[8px] rounded-b-[26px] shadow-[0_16px_28px_rgba(0,0,0,.48),inset_0_12px_18px_rgba(255,255,255,.035),inset_0_-30px_36px_rgba(0,0,0,.72)]">
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(14,34,27,.89),rgba(13,31,25,.94)),url('/wallet-holder/leather.png')] bg-cover bg-center" />
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_32%,rgba(255,255,255,.055)_0%,rgba(255,255,255,.02)_36%,transparent_70%)]" />
@@ -132,7 +125,6 @@ shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_
                     <div className="absolute inset-[8px] rounded-t-[4px] rounded-b-[19px] border border-dashed border-[#75867b]/22" />
                 </div>
 
-                {/* AMOUNT */}
                 <div className="absolute inset-x-0 top-[183px] z-40 text-center">
                     <p
                         style={{ fontFamily: "'Doppio One', sans-serif" }}

@@ -1,2 +1,1 @@
-# Exclude HyperFrames compositions and generated preview HTML from language stats.
 src/experiments/*/video/**/*.html -linguist-detectable

@@ -82,7 +82,6 @@ export default function RedWarpGradient() {
     vec2 uv = vUv;
     float t = uTime * 1.3;
 
-    // broad satin-like flow
     vec2 q = uv;
 
     float flowA = fbm(q * 2.2 + vec2(t * .16, -t * .10));
@@ -91,44 +90,36 @@ export default function RedWarpGradient() {
     q.x += (flowA - .5) * .34;
     q.y += (flowB - .5) * .28;
 
-    // slower curtain wave
     q.x += sin(q.y * 4.0 + t * .5) * .06;
     q.y += cos(q.x * 3.0 - t * .35) * .035;
 
-    // continuous fluid field
     float f =
       fbm(q * 2.0 + vec2(t * .11, 0.0)) * .65 +
       fbm(q * 3.4 - vec2(0.0, t * .09)) * .35;
 
-    // second field breaks symmetry
     float g =
       fbm(q * 2.6 + vec2(-t * .08, t * .07));
 
     vec3 col = red;
 
-    // black regions
     float blackMask = smoothstep(.56, .72, f + g * .22);
     col = mix(col, black, blackMask * .82);
 
-    // white regions, independent from black
     float whiteField =
       fbm(q * 2.15 + vec2(t * .07, -t * .12));
 
     float whiteMask = smoothstep(.63, .78, whiteField - f * .12);
     col = mix(col, white, whiteMask);
 
-    // soften the boundaries
     float softBlack = smoothstep(.48, .61, f + g * .2);
     col = mix(col, black, softBlack * .35);
 
     float softWhite = smoothstep(.52, .66, whiteField - f * .08);
     col = mix(col, white, softWhite * .28);
 
-    // keep some red dominance
     float redReturn = smoothstep(.30, .58, fbm(q * 1.5 - t * .03));
     col = mix(col, red, redReturn * .18);
 
-    // very subtle texture
     float grain = hash(gl_FragCoord.xy + uTime * 4.0);
     col += (grain - .5) * .008;
 

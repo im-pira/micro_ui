@@ -37,7 +37,6 @@ export default function Knob() {
                         style={{ transform: `rotate(${angle}deg)` }}
                     />
 
-                    {/* fixed measurement scale */}
                     <div className="pointer-events-none absolute inset-0 z-30">
                         {ticks.map((tick) => (
                             <div
@@ -68,7 +67,6 @@ export default function Knob() {
                         ))}
                     </div>
 
-                    {/* rotating face */}
                     <div
                         className="dial-face absolute inset-0 rounded-full"
                         style={{ transform: `rotate(${angle}deg)` }}
@@ -95,7 +93,6 @@ export default function Knob() {
 
                         <span className="pointer-events-none absolute left-1/2 top-1/2 size-[2px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-700/25" />
 
-                        {/* indicator */}
                         <div className="absolute left-1/2 top-1/2 h-[40%] w-px -translate-x-1/2 -translate-y-full">
                             <div className="dial-indicator absolute left-1/2 top-[4px] h-[10px] w-[3px] -translate-x-1/2 rotate-[12deg] rounded-[1px]" />
                         </div>

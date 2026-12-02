@@ -49,7 +49,6 @@ export function updateFish(
 
   const { position, velocity } = fish;
 
-  // Smooth wandering instead of random abrupt turns.
   const wander =
     Math.sin(time * 0.65 + fish.turnBias) * 0.8 +
     Math.sin(time * 0.23 + fish.id * 3.7) * 0.5;
@@ -65,7 +64,6 @@ export function updateFish(
   velocity.x = vx;
   velocity.y = vy;
 
-  // Steer back toward the pond when approaching edges.
   const margin = Math.min(100, width * 0.2, height * 0.2);
 
   if (position.x < margin) {
@@ -84,7 +82,6 @@ export function updateFish(
     velocity.y -= (position.y - (height - margin)) * dt * 2;
   }
 
-  // Flee from nearby cursor movements.
   if (pointer) {
     const dx = position.x - pointer.x;
     const dy = position.y - pointer.y;
@@ -99,7 +96,6 @@ export function updateFish(
     }
   }
 
-  // Keep movement within natural swimming speeds.
   const speed = Math.hypot(velocity.x, velocity.y);
 
   if (speed > 0.001) {
@@ -117,14 +113,11 @@ export function updateFish(
     velocity.y = (velocity.y / speed) * nextSpeed;
   }
 
-  // Integrate velocity using seconds, not frame count.
   position.x += velocity.x * dt;
   position.y += velocity.y * dt;
 
-  // Keep fish inside the visible pond.
   position.x = Math.max(0, Math.min(width, position.x));
   position.y = Math.max(0, Math.min(height, position.y));
 
-  // Controls the tail animation phase.
   fish.phase += dt * (3 + speed * 0.035);
 }

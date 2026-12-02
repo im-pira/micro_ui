@@ -1,7 +1,6 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 
-// Deterministic map geometry
 const buildings = (() => {
     let seed = 47;
     const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -69,7 +68,6 @@ export const MapArtwork = memo(function MapArtwork() {
             <path d="M-20 410Q180 245 360 220T760 50" strokeWidth="13" />
         </g>
 
-        {/* Non-selectable map labels */}
         <g className="pointer-events-none select-none" fontSize="9" fill="#929ba3" fontFamily="system-ui">
             <text x="90" y="195" letterSpacing="2">WESTBROOK</text>
             <text x="430" y="85" letterSpacing="2">NORTH QUARTER</text>

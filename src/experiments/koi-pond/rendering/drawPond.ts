@@ -39,7 +39,6 @@ export function drawPond(
   for (let y = 0; y < height; y += stripHeight) {
     const band = Math.min(stripHeight, height - y);
 
-    // Continuous overlapping water currents.
     const wave1 =
       Math.sin(y * 0.025 + time * 1.2) * 6;
 

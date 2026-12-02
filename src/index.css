@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "./experiments/*/video/**";
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Barriecito&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@1,400&display=swap");

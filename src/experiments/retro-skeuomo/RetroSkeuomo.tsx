@@ -10,7 +10,6 @@ export default function RetroSkeuomo() {
     return (
         <div className="flex min-h-screen items-center justify-center px-3">
             <div className="relative w-full max-w-[450px]">
-                {/* Metallic enclosure */}
                 <div className="
                     relative w-full rounded-full p-[10px]
 
@@ -23,14 +22,12 @@ export default function RetroSkeuomo() {
                     before:rounded-full
                     before:shadow-[inset_0_1px_1px_#ffffffb0]
                 ">
-                    {/* Inner surface */}
                     <div className="
                         relative isolate flex items-center justify-between gap-3
                         overflow-hidden rounded-full px-6 py-4 max-[440px]:px-4
                         bg-[linear-gradient(165deg,#454642_0%,#3b3c38_35%,#353632_70%,#30312e_100%)]
                         shadow-[inset_0_3px_6px_#00000080,inset_0_1px_1px_#00000060,inset_0_-1px_2px_#ffffff25,0_1px_2px_#ffffff80]
                     ">
-                        {/* Premium micro-grain texture */}
                         <div className="
                             pointer-events-none absolute inset-0 -z-10
                             rounded-full opacity-[0.32] mix-blend-overlay
@@ -38,7 +35,6 @@ export default function RetroSkeuomo() {
                             bg-[length:200px_200px]
                         " />
 
-                        {/* Ambient lighting */}
                         <div className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[radial-gradient(ellipse_at_35%_0%,#ffffff12_0%,transparent_65%)]" />
                         <Speaker />
                         <Display track={track} playing={playing} elapsed={elapsed} duration={duration} error={error} />

@@ -70,7 +70,6 @@ export function usePond() {
     let lastRipple = 0;
     let nextAmbientRipple = 0;
 
-    // Respect accessibility preferences.
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
@@ -88,7 +87,6 @@ export function usePond() {
       onMotionChange
     );
 
-    // Resize canvas to match device pixel ratio.
     const resize = () => {
       const { width, height } =
         canvas.getBoundingClientRect();
@@ -109,7 +107,6 @@ export function usePond() {
       state.height = height;
 
       if (!state.fish.length) {
-        // Four koi instead of eight.
         state.fish = createFish(
           4,
           width,
@@ -204,7 +201,6 @@ export function usePond() {
       onLeave
     );
 
-    // Load pond and fish assets.
     Promise.all([
       load("/koi-pond/background/pond.png"),
       ...FISH_ASSETS.map((asset) =>
@@ -237,7 +233,6 @@ export function usePond() {
           } = state;
 
           if (width && height) {
-            // Draw moving water.
             drawPond(
               ctx,
               width,
@@ -248,8 +243,6 @@ export function usePond() {
             );
 
             if (!reducedMotion) {
-              // Generate ambient ripples
-              // without mouse interaction.
               if (time >= nextAmbientRipple) {
                 addRipple(
                   state.ripples,
@@ -274,7 +267,6 @@ export function usePond() {
               }
             }
 
-            // Update and draw koi.
             state.fish.forEach((fish) => {
               if (!reducedMotion) {
                 updateFish(
@@ -294,7 +286,6 @@ export function usePond() {
               );
             });
 
-            // Update and draw ripples.
             if (!reducedMotion) {
               updateRipples(
                 state.ripples,

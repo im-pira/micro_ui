@@ -24,7 +24,6 @@ export default memo(function LocationCard({
                 sent ? "ml-auto w-[300px] max-w-full shadow-sm" : "w-full"
             }`}
         >
-            {/* Full-width preview for every attachment type */}
             <div className={`relative w-full overflow-hidden ${sent ? "h-36" : "h-44"}`}>
                 <CityMap point={point} request={mode === "request"} onClick={onEdit} />
 

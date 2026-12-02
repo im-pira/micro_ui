@@ -27,7 +27,6 @@ export default function NFTCard() {
 
     return (
         <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#4a0c12] text-white">
-            {/* background */}
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8c1b25]/15 blur-[150px]" />
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-[410px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-white/[0.025]" />
 
@@ -42,7 +41,6 @@ export default function NFTCard() {
                 Series 01
             </span>
 
-            {/* card */}
             <article
                 ref={cardRef}
                 onMouseMove={handleMouseMove}
@@ -57,7 +55,6 @@ export default function NFTCard() {
                 hover:shadow-[0_55px_130px_rgba(0,0,0,0.58),0_18px_40px_rgba(0,0,0,0.35),0_0_45px_rgba(130,20,30,0.12)]
                 "
                 style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-                {/* artwork */}
                 <div className="group relative m-[7px] mr-0 flex items-center justify-center overflow-hidden rounded-[20px] bg-[#23090c]">
                     <img
                         src="/NFT-card/nft.png"
@@ -67,11 +64,9 @@ export default function NFTCard() {
 
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10" />
 
-                    {/* edition */}
                     <div className="group/edition absolute left-1/2 top-4 -translate-x-1/2">
                         <div className="relative flex h-[24px] items-center justify-center overflow-hidden rounded-full border border-white/15 bg-black/60 px-4 backdrop-blur-md">
 
-                            {/* full shine */}
                             <div className="pointer-events-none absolute inset-y-0 -left-[70%] w-[55%] -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent transition-all duration-700 ease-out group-hover/edition:left-[120%]" />
 
                             <span className="relative z-10 whitespace-nowrap text-[7px] font-medium uppercase tracking-[0.18em] text-white/65">
@@ -80,12 +75,9 @@ export default function NFTCard() {
                         </div>
                     </div>
 
-                    {/* image footer */}
                     <div className="absolute inset-x-0 bottom-0 translate-y-[110%] opacity-0 transition-[transform,opacity] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:translate-y-0 group-hover:opacity-100">
-                        {/* black fade */}
                         <div className="absolute inset-x-0 bottom-0 h-[90px] bg-gradient-to-t from-black/80 via-black/45 to-transparent" />
 
-                        {/* same content */}
                         <div className="relative flex items-end justify-between px-4 pb-4 pt-10">
                             <div>
                                 <p className="text-[6px] uppercase tracking-[0.18em] text-white/35">
@@ -107,13 +99,10 @@ export default function NFTCard() {
                     </div>
                 </div>
 
-                {/* content */}
                 <div className="relative flex h-full flex-col justify-center overflow-hidden px-7 py-6">
 
-                    {/* subtle depth */}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.025] via-transparent to-transparent" />
 
-                    {/* F1-style speed lines */}
                     <div className="pointer-events-none absolute right-0 top-[30px] flex flex-col items-end gap-[5px] opacity-70">
                         <div className="h-px w-[74px] bg-gradient-to-l from-[#c52c38]/70 to-transparent" />
                         <div className="h-px w-[42px] bg-gradient-to-l from-[#c52c38]/35 to-transparent" />
@@ -121,7 +110,6 @@ export default function NFTCard() {
 
                     <div className="relative z-10">
 
-                        {/* header */}
                         <div className="flex items-start justify-between">
                             <div>
                                 <div className="flex items-center gap-2">
@@ -148,7 +136,6 @@ export default function NFTCard() {
                             </div>
                         </div>
 
-                        {/* value */}
                         <div className="mt-6">
                             <p className="text-[7px] font-medium uppercase tracking-[0.17em] text-white/30">
                                 Current market value
@@ -169,10 +156,8 @@ export default function NFTCard() {
                             </div>
                         </div>
 
-                        {/* stats */}
                         <div className="relative mt-5 grid grid-cols-2 border-y border-white/[0.07] bg-white/[0.012]">
 
-                            {/* red accent */}
                             <div className="absolute left-0 top-0 h-px w-[44px] bg-[#c52c38]/70" />
 
                             <div className="border-r border-white/[0.07] py-4 pr-5">
@@ -209,7 +194,6 @@ export default function NFTCard() {
                             </div>
                         </div>
 
-                        {/* footer */}
                         <div className="mt-4 flex items-center justify-between">
                             <div className="flex items-center gap-2">
                                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.4)]" />

@@ -78,7 +78,6 @@ export default function MatrixOrb() {
 
     return (
         <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#111] text-white">
-            {/* hamburger */}
             <button
                 onClick={() => setPanelOpen((open) => !open)}
                 className={`absolute right-8 top-8 z-30 grid size-10 place-items-center rounded-xl border transition-all duration-200 focus:outline-none ${panelOpen
@@ -93,7 +92,6 @@ export default function MatrixOrb() {
                 </div>
             </button>
 
-            {/* Panel */}
             <div
                 onPointerDown={onPanelDown}
                 onPointerMove={onPanelMove}
@@ -113,7 +111,6 @@ export default function MatrixOrb() {
                 />
             </div>
 
-            {/* Orb */}
             <div className="-translate-y-8 text-center">
                 <div className={`orb ${state} grid size-44 grid-cols-11 place-items-center`}>
                     {Array.from({ length: grid * grid }).map((_, i) => {
@@ -157,7 +154,6 @@ export default function MatrixOrb() {
                 <p className="mt-5 text-sm capitalize text-white/50">{state}</p>
             </div>
 
-            {/* State selector */}
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
                 <div
                     onPointerDown={onPointerDown}

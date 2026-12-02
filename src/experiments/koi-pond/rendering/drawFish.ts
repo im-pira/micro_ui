@@ -59,14 +59,12 @@ export function drawFish(
   ctx.rotate(angle);
   ctx.scale(scale, scale);
 
-  // Soft underwater shadow
   ctx.save();
   ctx.globalAlpha = 0.25;
   ctx.filter = "blur(12px)";
   ctx.drawImage(sprite, -256 + 8, -256 + 12);
   ctx.restore();
 
-  // Bend progressively from head (right) to tail (left).
   for (let i = 0; i < strips; i++) {
     const x = i * stripWidth;
     const bend = Math.pow(1 - x / 512, 2);

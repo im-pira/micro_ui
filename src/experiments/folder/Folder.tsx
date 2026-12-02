@@ -12,10 +12,8 @@ export default function Folder() {
     return (
         <div className="grid min-h-screen place-items-center bg-[radial-gradient(circle_at_50%_42%,#1b1c1f_0%,#111214_52%,#090a0c_100%)]">
             <div className="relative h-[232px] w-[286px] [perspective:750px]">
-                {/* Back */}
                 <div className="absolute left-[51px] top-[41px] h-[149px] w-[185px] rounded-[14px] border border-white/[.05] bg-gradient-to-b from-[#303033] via-[#232326] to-[#151517] shadow-[0_14px_28px_#0008]" />
 
-                {/* Documents */}
                 {docs.map((c, i) => (
                     <button
                         key={i}
@@ -35,7 +33,6 @@ export default function Folder() {
                     </button>
                 ))}
 
-                {/* Frosted front */}
                 <svg
                     viewBox="0 0 210 126"
                     className="pointer-events-none absolute left-[39px] top-[72px] h-[126px] w-[210px] origin-bottom [transform:rotateX(-15deg)] drop-shadow-[0_8px_9px_#0004]"

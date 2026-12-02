@@ -6,7 +6,6 @@ export type Track = {
     store: string;
 };
 
-// Official iTunes catalog previews are streamed directly from Apple's CDN.
 export const tracks = [
     {
         title: "SaWaDiKa",
