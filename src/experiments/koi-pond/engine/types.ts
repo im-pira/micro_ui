@@ -3,8 +3,6 @@ export type Point = {
   y: number;
 };
 
-export type FishPattern = "kohaku" | "sanke" | "yamabuki";
-
 export interface Fish {
   id: number;
   position: Point;
@@ -12,7 +10,6 @@ export interface Fish {
   size: number;
   phase: number;
   turnBias: number;
-  pattern: FishPattern;
 }
 
 export interface Ripple {

@@ -1,10 +1,4 @@
-import type { Fish, FishPattern, Point } from "./types";
-
-const PATTERNS: FishPattern[] = [
-  "kohaku",
-  "sanke",
-  "yamabuki",
-];
+import type { Fish, Point } from "./types";
 
 const BASE_SPEED = 45;
 const MAX_SPEED = 130;
@@ -32,7 +26,6 @@ export function createFish(
       size: 35 + Math.random() * 25,
       phase: Math.random() * Math.PI * 2,
       turnBias: Math.random() * Math.PI * 2,
-      pattern: PATTERNS[id % PATTERNS.length],
     };
   });
 }
