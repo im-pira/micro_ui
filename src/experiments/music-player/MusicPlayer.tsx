@@ -34,6 +34,14 @@ export default function MusicPlayer() {
     const [lyricsLoading, setLyricsLoading] = useState(false);
     const [lyricsOffset, setLyricsOffset] = useState(0);
 
+    const selectSong = (song: Song) => {
+        if (song === currentSong) return;
+        setCurrentSong(song);
+        setCurrentTime(0);
+        setDuration(0);
+        setLyricsOffset(0);
+    };
+
     const searchSongs = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
         const search = query.trim();
@@ -43,14 +51,14 @@ export default function MusicPlayer() {
             const data = await response.json();
             const results = (data.results as Song[]).filter((song) => song.previewUrl);
             setSongs(results);
-            if (results.length) setCurrentSong(results[0]);
+            if (results.length) selectSong(results[0]);
         } catch (error) {
             console.error("Search failed:", error);
         }
     };
 
     const playSong = (song: Song) => {
-        setCurrentSong(song);
+        selectSong(song);
         requestAnimationFrame(async () => {
             try {
                 await audioRef.current?.play();
@@ -123,16 +131,7 @@ export default function MusicPlayer() {
     }, [volume]);
 
     useEffect(() => {
-        setCurrentTime(0);
-        setDuration(0);
-        setLyricsOffset(0);
-    }, [currentSong]);
-
-    useEffect(() => {
-        if (!currentSong) {
-            setLyrics([]);
-            return;
-        }
+        if (!currentSong) return;
         const controller = new AbortController();
         const loadLyrics = async () => {
             setLyricsLoading(true);

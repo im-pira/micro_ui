@@ -18,6 +18,8 @@ export default function JournalPage({
 }: Props) {
   const progress = useRef(direction === 1 ? 0 : 1);
   const done = useRef(false);
+  const frontMesh = useRef<THREE.Mesh>(null);
+  const backMesh = useRef<THREE.Mesh>(null);
 
   const frontGeo = useMemo(() => {
     const g = new THREE.PlaneGeometry(PAGE_W, PAGE_H, SEGMENTS, 8);
@@ -36,6 +38,8 @@ export default function JournalPage({
   }, [frontGeo]);
 
   useFrame((_, delta) => {
+    if (!frontMesh.current || !backMesh.current) return;
+
     const target = direction === 1 ? 1 : 0;
 
     progress.current = THREE.MathUtils.damp(
@@ -91,8 +95,8 @@ export default function JournalPage({
       geo.computeVertexNormals();
     };
 
-    update(frontGeo, 0.003);
-    update(backGeo, -0.003);
+    update(frontMesh.current.geometry, 0.003);
+    update(backMesh.current.geometry, -0.003);
 
     if (
       !done.current &&
@@ -105,7 +109,7 @@ export default function JournalPage({
 
   return (
     <group position={[0, 0, 0.035]}>
-      <mesh geometry={frontGeo} castShadow>
+      <mesh ref={frontMesh} geometry={frontGeo} castShadow>
         <meshStandardMaterial
           map={front}
           side={THREE.FrontSide}
@@ -113,7 +117,7 @@ export default function JournalPage({
         />
       </mesh>
 
-      <mesh geometry={backGeo} castShadow>
+      <mesh ref={backMesh} geometry={backGeo} castShadow>
         <meshStandardMaterial
           map={back}
           side={THREE.BackSide}

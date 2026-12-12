@@ -44,9 +44,9 @@ export function useRecorder() {
     if (audioCtx.current?.state !== "closed") audioCtx.current?.close();
     audioCtx.current = null;
   };
-  const animateTimer = () => {
+  const animateTimer = (timestamp: number) => {
     if (!paused)
-      setElapsed(performance.now() - startedAt.current - totalPaused.current);
+      setElapsed(Math.max(0, timestamp - startedAt.current - totalPaused.current));
     timerFrame.current = requestAnimationFrame(animateTimer);
   };
   const animateWave = () => {
@@ -113,7 +113,7 @@ export function useRecorder() {
       totalPaused.current = 0;
       setElapsed(0);
       setRecording(true);
-      animateTimer();
+      timerFrame.current = requestAnimationFrame(animateTimer);
       animateWave();
     } catch {
       setError("Microphone access is required.");
@@ -138,7 +138,8 @@ export function useRecorder() {
 
   const toggleRecordingPause = () => {
     if (!recording) return;
-    paused ? resumeRecording() : pauseRecording();
+    if (paused) resumeRecording();
+    else pauseRecording();
   };
   const stopRecording = () => {
     if (!recording) return;

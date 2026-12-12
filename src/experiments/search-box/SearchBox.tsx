@@ -49,7 +49,7 @@ export default function SearchBox() {
           </button>
         </div>
 
-        <SearchResults query={query} dark={dark} />
+        <SearchResults key={query.trim().length >= 2 ? "searchable" : "short"} query={query} dark={dark} />
       </div>
     </div>
   );

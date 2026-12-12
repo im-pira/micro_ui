@@ -18,7 +18,9 @@ export default function SearchResults({ query, dark }: Props) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (query.trim().length < 2) return setResults([]);
+    if (query.trim().length < 2) return;
+
+    const controller = new AbortController();
 
     const timer = setTimeout(async () => {
       setLoading(true);
@@ -30,18 +32,21 @@ export default function SearchResults({ query, dark }: Props) {
           `&prop=pageimages|pageterms&piprop=thumbnail&pithumbsize=140` +
           `&wbptterms=description&format=json&origin=*`;
 
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: controller.signal });
         const data = await res.json();
 
-        setResults(Object.values(data.query?.pages || {}));
+        if (!controller.signal.aborted) setResults(Object.values(data.query?.pages || {}));
       } catch {
-        setResults([]);
+        if (!controller.signal.aborted) setResults([]);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }, 300);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query]);
 
   if (!query.trim()) return null;
