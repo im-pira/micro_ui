@@ -7,24 +7,29 @@ type Props = {
 };
 
 export default function Wheel({ items, value, setValue }: Props) {
-    const [open, setOpen] = useState(false), [temp, setTemp] = useState(value);
+    const [open, setOpen] = useState(false);
+    const [highlight, setHighlight] = useState({ value, index: value });
+    const temp = highlight.value === value ? highlight.index : value;
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (!open) return;
-        setTemp(value);
-        setTimeout(() => ref.current?.scrollTo({ top: value * 36, behavior: "instant" }), 0);
+        const timer = setTimeout(() => ref.current?.scrollTo({ top: value * 36, behavior: "instant" }), 0);
+        return () => clearTimeout(timer);
     }, [open, value]);
 
     const scroll = () => {
         if (!ref.current) return;
         const i = Math.round(ref.current.scrollTop / 36);
-        if (i >= 0 && i < items.length) setTemp(i);
+        if (i >= 0 && i < items.length) setHighlight({ value, index: i });
     };
 
     return (
         <div className="relative z-50">
-            <button type="button" onClick={() => setOpen(v => !v)} className="bg-transparent px-3 py-1 text-[13px] font-medium tracking-wide text-white/80">
+            <button type="button" onClick={() => {
+                if (!open) setHighlight({ value, index: value });
+                setOpen(!open);
+            }} className="bg-transparent px-3 py-1 text-[13px] font-medium tracking-wide text-white/80">
                 {items[value]}
             </button>
 

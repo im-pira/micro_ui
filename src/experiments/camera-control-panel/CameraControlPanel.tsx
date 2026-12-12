@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import CameraLens from "./CameraLens";
-import { AELockButton, ExposureMeter, ModeControl, ShutterButton, useCameraControls } from "./CameraControls";
+import CameraIris from "./CameraIris";
+import { AELockButton, ExposureMeter, ModeControl, ShutterButton } from "./CameraControls";
+import { useCameraControls } from "./useCameraControls";
+import cameraAsset from "./assets/camera.png";
 
 export default function CameraControlPanel() {
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -89,7 +91,7 @@ export default function CameraControlPanel() {
             className="absolute left-[34px] top-[137px] z-20 size-[70px] overflow-hidden rounded-[10px] border-[4px] border-black bg-black"
           >
             <img
-              src="/camera-control-panel/camera.png"
+              src={cameraAsset}
               alt=""
               className="h-full w-full scale-[1.4] rounded-[5px] object-cover"
             />
@@ -105,7 +107,7 @@ export default function CameraControlPanel() {
           </div>
 
           <div className="absolute left-[238px] top-[98px] z-20">
-            <CameraLens
+            <CameraIris
               open={recording}
               value={dialValue}
               onChange={rotateDial}
@@ -169,7 +171,7 @@ export default function CameraControlPanel() {
             className="relative overflow-hidden rounded-[18px] bg-black p-[5px] shadow-[0_24px_60px_rgba(0,0,0,0.35)] animate-[previewIn_260ms_cubic-bezier(.22,1,.36,1)]"
           >
             <img
-              src="/camera-control-panel/camera.png"
+              src={cameraAsset}
               alt="Camera preview"
               className="h-[320px] w-[360px] rounded-[14px] object-cover"
             />

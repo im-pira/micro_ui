@@ -26,7 +26,7 @@ function rng(seed: number) {
     return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 }
 
-export default function GithubHeatmap() {
+export default function GitHubContributionHeatmap() {
     const [tab, setTab] = useState("Pira");
     const [year, setYear] = useState(2026);
     const [color, setColor] = useState<keyof typeof palettes>("blue");

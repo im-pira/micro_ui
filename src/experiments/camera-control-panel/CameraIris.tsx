@@ -6,7 +6,7 @@ type CameraLensProps = {
     onChange?: (direction: "left" | "right") => void;
 };
 
-export default function CameraLens({
+export default function CameraIris({
     open,
     value = 50,
     onChange,

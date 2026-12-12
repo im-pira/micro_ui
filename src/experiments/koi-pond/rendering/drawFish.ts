@@ -1,10 +1,14 @@
 import type { Fish } from "../engine/types";
+import fish1Asset from "../assets/fish/1.png";
+import fish2Asset from "../assets/fish/2.png";
+import fish3Asset from "../assets/fish/3.png";
+import fish4Asset from "../assets/fish/4.png";
 
 export const FISH_ASSETS = [
-  { src: "/koi-pond/fish/1.png", rotation: 0 },
-  { src: "/koi-pond/fish/2.png", rotation: 90 },
-  { src: "/koi-pond/fish/3.png", rotation: 180 },
-  { src: "/koi-pond/fish/4.png", rotation: -90 },
+  { src: fish1Asset, rotation: 0 },
+  { src: fish2Asset, rotation: 90 },
+  { src: fish3Asset, rotation: 180 },
+  { src: fish4Asset, rotation: -90 },
 ];
 
 export function prepareFish(

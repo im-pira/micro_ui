@@ -3,6 +3,7 @@ import {
     Mic, PhoneCall, Plus, Signal, Wifi,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import avatarAsset from "../assets/avatar.png";
 
 export default function Phone({ children }: { children: ReactNode }) {
     return (
@@ -36,7 +37,7 @@ export default function Phone({ children }: { children: ReactNode }) {
                             />
 
                             <img
-                                src="/dusty-delete/dp.png"
+                                src={avatarAsset}
                                 alt="Alex"
                                 width={36}
                                 height={36}

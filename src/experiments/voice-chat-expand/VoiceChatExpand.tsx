@@ -1,14 +1,21 @@
 import { useState } from "react";
 import { AudioLines, X } from "lucide-react";
+import avatar1Asset from "./assets/avatar-1.png";
+import avatar2Asset from "./assets/avatar-2.png";
+import avatar3Asset from "./assets/avatar-3.png";
+import avatar4Asset from "./assets/avatar-4.png";
+import avatar5Asset from "./assets/avatar-5.png";
+import avatar6Asset from "./assets/avatar-6.png";
+import avatar7Asset from "./assets/avatar-7.png";
 
 const users = [
-    { name: "Afshin", image: "/voice-chat-expand/7-img.png", speed: "14s", reverse: true, bio: "Product designer, visual thinker, and quiet observer. Usually into late-night design talks, music, internet culture, and meeting interesting people." },
-    { name: "Natko", image: "/voice-chat-expand/6-img.png", speaking: true, speed: "9s", reverse: true, bio: "Creative technologist with a love for sound, experiments, and weird ideas. Enjoys spontaneous conversations and building things just for fun." },
-    { name: "Ana", image: "/voice-chat-expand/5-img.png", speed: "13s", reverse: false, bio: "Curious, expressive, and always collecting stories. Into art, travel, photography, and conversations that go somewhere unexpected." },
-    { name: "Mariana", image: "/voice-chat-expand/3-img.png", speed: "16s", reverse: true, bio: "Soft-spoken creative with strong opinions about design, music, and culture. Prefers thoughtful conversations over small talk." },
-    { name: "Nero", image: "/voice-chat-expand/4-img.png", speed: "10s", reverse: false, bio: "Minimalist, night owl, and professional overthinker. Interested in technology, visual culture, games, and quiet voice rooms." },
-    { name: "Andrez", image: "/voice-chat-expand/2-img.png", speed: "15s", reverse: false, bio: "Easygoing, playful, and usually here for good energy. Loves memes, music, gaming, and conversations that start with nothing and go everywhere." },
-    { name: "Oğuz", image: "/voice-chat-expand/1-img.png", speaking: true, speed: "11s", reverse: false, bio: "Creative mind with too many tabs open. Into design, internet culture, random ideas, deep talks, and making ordinary things feel more interesting." },
+    { name: "Afshin", image: avatar7Asset, speed: "14s", reverse: true, bio: "Product designer, visual thinker, and quiet observer. Usually into late-night design talks, music, internet culture, and meeting interesting people." },
+    { name: "Natko", image: avatar6Asset, speaking: true, speed: "9s", reverse: true, bio: "Creative technologist with a love for sound, experiments, and weird ideas. Enjoys spontaneous conversations and building things just for fun." },
+    { name: "Ana", image: avatar5Asset, speed: "13s", reverse: false, bio: "Curious, expressive, and always collecting stories. Into art, travel, photography, and conversations that go somewhere unexpected." },
+    { name: "Mariana", image: avatar3Asset, speed: "16s", reverse: true, bio: "Soft-spoken creative with strong opinions about design, music, and culture. Prefers thoughtful conversations over small talk." },
+    { name: "Nero", image: avatar4Asset, speed: "10s", reverse: false, bio: "Minimalist, night owl, and professional overthinker. Interested in technology, visual culture, games, and quiet voice rooms." },
+    { name: "Andrez", image: avatar2Asset, speed: "15s", reverse: false, bio: "Easygoing, playful, and usually here for good energy. Loves memes, music, gaming, and conversations that start with nothing and go everywhere." },
+    { name: "Oğuz", image: avatar1Asset, speaking: true, speed: "11s", reverse: false, bio: "Creative mind with too many tabs open. Into design, internet culture, random ideas, deep talks, and making ordinary things feel more interesting." },
 ];
 
 export default function VoiceChatExpand() {

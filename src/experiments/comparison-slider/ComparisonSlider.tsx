@@ -1,4 +1,5 @@
 import { useState } from "react";
+import comparisonSliderAsset from "./assets/comparison-slider.png";
 
 export default function ComparisonSlider() {
   const [pos, setPos] = useState(50);
@@ -8,13 +9,13 @@ export default function ComparisonSlider() {
       <div className="w-[360px] rounded-[28px] border border-black/10 bg-[linear-gradient(180deg,#fff_0%,#f8f8f6_100%)] p-[10px] ring-1 ring-white/80 shadow-[0_2px_3px_rgba(0,0,0,.08),0_8px_18px_rgba(0,0,0,.10),0_24px_50px_rgba(0,0,0,.16),0_48px_100px_-24px_rgba(0,0,0,.30)]">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] border border-black/15 bg-neutral-200">
           <img
-            src="/comparison-slider/comparisonSlider.png"
+            src={comparisonSliderAsset}
             alt=""
             className="absolute inset-0 h-full w-full object-cover grayscale"
           />
 
           <img
-            src="/comparison-slider/comparisonSlider.png"
+            src={comparisonSliderAsset}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
             style={{ clipPath: `inset(0 0 0 ${pos}%)` }}

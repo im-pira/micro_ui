@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-export default function PixelButton() {
+export default function PixelWaveButton() {
     const [wave, setWave] = useState<number | null>(null);
     const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 

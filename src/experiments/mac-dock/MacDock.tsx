@@ -1,7 +1,17 @@
 import { useRef, useState } from "react";
-import MacDocPanel from "./MacDocPanel";
+import MacDockPanel from "./MacDockPanel";
+import chromeAsset from "./assets/chrome.png";
+import cursorAsset from "./assets/cursor.png";
+import dockerAsset from "./assets/docker.png";
+import insomniaAsset from "./assets/insomnia.png";
+import instagramAsset from "./assets/instagram.png";
+import musicAsset from "./assets/music.png";
+import phantomAsset from "./assets/phantom.png";
+import twitchAsset from "./assets/twitch.png";
+import whatsappAsset from "./assets/whatsapp.png";
+import youtubeAsset from "./assets/youtube.png";
 
-export default function MacDoc() {
+export default function MacDock() {
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const frame = useRef<number | null>(null);
   const targetX = useRef<number | null>(null);
@@ -13,16 +23,16 @@ export default function MacDoc() {
   const [dockSize, setDockSize] = useState(1.7);
 
   const apps = [
-    { name: "Chrome", icon: "/magnetic-button-icons/chrome.png", scale: "scale-[1.4]" },
-    { name: "Music", icon: "/magnetic-button-icons/music.png", scale: "scale-[1.72]" },
-    { name: "Cursor", icon: "/magnetic-button-icons/cursor.png", scale: "scale-[2.6]" },
-    { name: "Docker", icon: "/magnetic-button-icons/docker.png", scale: "scale-[0.70]" },
-    { name: "Youtube", icon: "/magnetic-button-icons/youtube.png", scale: "scale-[0.70]" },
-    { name: "Twitch", icon: "/magnetic-button-icons/twitch.png", scale: "scale-[0.8]", bg: "h-[24px] w-[21px] rounded-[6px]" },
-    { name: "Whatsapp", icon: "/magnetic-button-icons/whatsaap.png", scale: "scale-[1.20]", bg: "h-[22px] w-[22px] rounded-[7px]" },
-    { name: "Phantom", icon: "/magnetic-button-icons/phantom.png", scale: "scale-[0.6]", bg: "h-[24px] w-[21px] rounded-[6px]" },
-    { name: "Instagram", icon: "/magnetic-button-icons/instagram.png", scale: "scale-[0.9]", bg: "h-[24px] w-[21px] rounded-[6px]" },
-    { name: "Insomnia", icon: "/magnetic-button-icons/insomnia.png", scale: "scale-[0.8]", bg: "h-[24px] w-[21px] rounded-[6px]" },
+    { name: "Chrome", icon: chromeAsset, scale: "scale-[1.4]" },
+    { name: "Music", icon: musicAsset, scale: "scale-[1.72]" },
+    { name: "Cursor", icon: cursorAsset, scale: "scale-[2.6]" },
+    { name: "Docker", icon: dockerAsset, scale: "scale-[0.70]" },
+    { name: "Youtube", icon: youtubeAsset, scale: "scale-[0.70]" },
+    { name: "Twitch", icon: twitchAsset, scale: "scale-[0.8]", bg: "h-[24px] w-[21px] rounded-[6px]" },
+    { name: "Whatsapp", icon: whatsappAsset, scale: "scale-[1.20]", bg: "h-[22px] w-[22px] rounded-[7px]" },
+    { name: "Phantom", icon: phantomAsset, scale: "scale-[0.6]", bg: "h-[24px] w-[21px] rounded-[6px]" },
+    { name: "Instagram", icon: instagramAsset, scale: "scale-[0.9]", bg: "h-[24px] w-[21px] rounded-[6px]" },
+    { name: "Insomnia", icon: insomniaAsset, scale: "scale-[0.8]", bg: "h-[24px] w-[21px] rounded-[6px]" },
   ];
 
   const animate = () => {
@@ -75,7 +85,7 @@ export default function MacDoc() {
   return (
     <main className="relative h-screen overflow-hidden bg-[#0d0d0f]">
       <div className="absolute left-1/2 top-[28%] -translate-x-1/2">
-        <MacDocPanel
+        <MacDockPanel
           magnification={magnification}
           setMagnification={setMagnification}
           size={dockSize}

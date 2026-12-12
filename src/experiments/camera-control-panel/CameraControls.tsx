@@ -1,52 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-export function useCameraControls() {
-    const [meterIndex, setMeterIndex] = useState(6);
-    const [dialValue, setDialValue] = useState(50);
-    const [mode, setMode] = useState<"M" | "S" | "A">("S");
-    const [aeLocked, setAeLocked] = useState(false);
-    const [recording, setRecording] = useState(false);
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setMeterIndex((current) => {
-                const movement = Math.floor(Math.random() * 3) - 1;
-                return Math.max(2, Math.min(12, current + movement));
-            });
-        }, 450);
-
-        return () => clearInterval(interval);
-    }, []);
-
-    const rotateDial = (direction: "left" | "right") => {
-        setDialValue((value) =>
-            Math.max(0, Math.min(100, value + (direction === "right" ? 5 : -5))),
-        );
-    };
-
-    const cycleMode = () => {
-        setMode((current) => {
-            if (current === "M") return "S";
-            if (current === "S") return "A";
-            return "M";
-        });
-    };
-
-    return {
-        meterIndex,
-        dialValue,
-        mode,
-        aeLocked,
-        recording,
-
-        rotateDial,
-        cycleMode,
-        toggleAeLock: () => setAeLocked((value) => !value),
-        toggleRecording: () => setRecording((value) => !value),
-    };
-}
 export function ExposureMeter() {
     const bars = [
         8, 16, 22, 14, 10, 18, 28, 12, 20, 9, 14, 26, 18, 7, 24, 16, 11, 21,

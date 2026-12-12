@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import "./MatrixOrb.css";
+import "./matrix-orb.css";
 import OrbPanel, { type Shape } from "./OrbPanel";
 
 const states = [

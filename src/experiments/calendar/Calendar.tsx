@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import Wheel from "./Wheel";
+import calendarVideoAsset from "./assets/calendar-video.mov";
 
-export default function Calender() {
+export default function Calendar() {
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const years = Array.from({ length: 31 }, (_, i) => 2020 + i);
     const today = new Date();
@@ -37,7 +38,7 @@ export default function Calender() {
             <div className="flex h-[520px] w-[380px] flex-col rounded-xl border border-white/5 bg-[#080808] p-4 text-white shadow-[10px_12px_12px_rgba(0,0,0,.7)]">
 
                 <div className="mb-4 overflow-hidden rounded-lg border border-white/15">
-                    <video src="/calender/calendar-video.mov" autoPlay muted loop playsInline className="h-[130px] w-full object-cover" />
+                    <video src={calendarVideoAsset} autoPlay muted loop playsInline className="h-[130px] w-full object-cover" />
                 </div>
 
                 <div className="relative mb-2">

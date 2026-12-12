@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./wallet-holder.css";
+import leatherAsset from "./assets/leather.png";
 
 export default function WalletHolder() {
     const [open, setOpen] = useState([false, false]);
@@ -34,7 +35,7 @@ export default function WalletHolder() {
             <div className="relative h-[285px] w-[320px] rounded-[34px] bg-[#07120f]
 shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_rgba(0,0,0,.72),inset_0_0_0_7px_rgba(24,43,35,.55),inset_12px_0_18px_rgba(0,0,0,.22),inset_-12px_0_18px_rgba(0,0,0,.22),inset_0_-16px_24px_rgba(0,0,0,.44)]">
                 <div className="pointer-events-none absolute inset-[6px] overflow-hidden rounded-[29px]">
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(13,30,25,.91),rgba(13,30,25,.94)),url('/wallet-holder/leather.png')] bg-cover bg-center" />
+                    <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `linear-gradient(rgba(13,30,25,.91),rgba(13,30,25,.94)),url("${leatherAsset}")` }} />
 
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_22%,rgba(255,255,255,.05)_0%,rgba(255,255,255,.018)_36%,transparent_68%)]" />
 
@@ -110,7 +111,7 @@ shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_
                 ))}
 
                 <div className="pointer-events-none absolute left-[7px] right-[7px] top-[73px] z-[15] h-[52px] overflow-hidden rounded-t-[8px]">
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(14,34,27,.89),rgba(13,31,25,.94)),url('/wallet-holder/leather.png')] bg-cover bg-center" />
+                    <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `linear-gradient(rgba(14,34,27,.89),rgba(13,31,25,.94)),url("${leatherAsset}")` }} />
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_32%,rgba(255,255,255,.055)_0%,rgba(255,255,255,.02)_36%,transparent_70%)]" />
                     <div className="absolute inset-x-0 top-0 h-[14px] bg-gradient-to-b from-black/34 to-transparent" />
                     <div className="absolute inset-[3px] rounded-t-[6px] shadow-[inset_0_2px_1px_rgba(255,255,255,.035),inset_0_-9px_13px_rgba(0,0,0,.32),inset_7px_0_10px_rgba(0,0,0,.14),inset_-7px_0_10px_rgba(0,0,0,.14)]" />
@@ -118,7 +119,7 @@ shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_
                 </div>
 
                 <div className="pointer-events-none absolute bottom-[7px] left-[7px] right-[7px] z-30 h-[158px] overflow-hidden rounded-t-[8px] rounded-b-[26px] shadow-[0_16px_28px_rgba(0,0,0,.48),inset_0_12px_18px_rgba(255,255,255,.035),inset_0_-30px_36px_rgba(0,0,0,.72)]">
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(14,34,27,.89),rgba(13,31,25,.94)),url('/wallet-holder/leather.png')] bg-cover bg-center" />
+                    <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `linear-gradient(rgba(14,34,27,.89),rgba(13,31,25,.94)),url("${leatherAsset}")` }} />
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_32%,rgba(255,255,255,.055)_0%,rgba(255,255,255,.02)_36%,transparent_70%)]" />
                     <div className="absolute inset-x-0 top-0 h-[14px] bg-gradient-to-b from-black/34 to-transparent" />
                     <div className="absolute inset-[3px] rounded-t-[6px] rounded-b-[23px] shadow-[inset_0_2px_1px_rgba(255,255,255,.04),inset_0_-12px_16px_rgba(0,0,0,.38)]" />

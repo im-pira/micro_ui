@@ -1,3 +1,5 @@
+import ironAsset from "./assets/iron.png";
+
 export default function ProfileCard() {
     return (
         <div className="min-h-screen w-full flex items-center justify-center bg-[#101010]">
@@ -9,7 +11,7 @@ export default function ProfileCard() {
 
                         <div className="relative overflow-hidden rounded-[27px]">
                             <img
-                                src="/profile-card/iron.png"
+                                src={ironAsset}
                                 alt="profile"
                                 className="h-[360px] w-full object-cover"
                             />
@@ -28,7 +30,7 @@ export default function ProfileCard() {
                                 </div>
 
                                 <img
-                                    src="/profile-card/iron.png"
+                                    src={ironAsset}
                                     alt="avatar"
                                     className="absolute inset-[0.5px] h-[39px] w-[39px] rounded-full object-cover"
                                 />

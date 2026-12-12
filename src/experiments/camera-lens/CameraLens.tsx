@@ -1,3 +1,5 @@
+import cameraIrisAsset from "./assets/camera-iris.png";
+
 export default function CameraLens() {
     const rings = [
         {
@@ -203,7 +205,7 @@ export default function CameraLens() {
 
                     <div className="relative h-[238px] w-[238px] overflow-hidden rounded-full border border-[#080808] bg-black shadow-[0_0_0_2px_#020202,inset_0_0_35px_rgba(0,0,0,.98)]">
                         <img
-                            src="/camera-lens/camera-iris.png"
+                            src={cameraIrisAsset}
                             alt=""
                             className="h-full w-full object-cover brightness-[.72] contrast-[1.18]"
                         />

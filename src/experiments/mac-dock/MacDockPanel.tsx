@@ -5,7 +5,7 @@ type MacDocPanelProps = {
   setSize: (value: number) => void;
 };
 
-export default function MacDocPanel({ magnification, setMagnification, size, setSize }: MacDocPanelProps) {
+export default function MacDockPanel({ magnification, setMagnification, size, setSize }: MacDocPanelProps) {
   return (
     <div className="w-[320px] rounded-[16px] border border-white/[0.06] bg-[#121212]/95 px-6 py-5 shadow-[0_14px_35px_rgba(0,0,0,0.22)] backdrop-blur-xl">
       <div className="mb-5 flex items-start justify-between">

@@ -66,7 +66,7 @@ function HingeCorner({
     );
 }
 
-export default function ASCIILab() {
+export default function AsciiLab() {
     return (
         <div className="flex min-h-screen items-center justify-center bg-neutral-100 p-6">
             <div className="grid w-full max-w-4xl gap-20 md:grid-cols-2">

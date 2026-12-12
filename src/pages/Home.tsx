@@ -1,42 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-const experiments = [
-  ["01", "mac doc", "/experiments/mac-doc"],
-  ["02", "profile popup", "/experiments/profile-popup"],
-  ["03", "black card stack", "/experiments/blackcard-stack"],
-  ["04", "voice chat expand", "/experiments/voice-chat-expand"],
-  ["05", "search box", "/experiments/search-box"],
-  ["06", "calendar", "/experiments/calender"],
-  ["07", "love toggle", "/experiments/love-toggle"],
-  ["08", "music player", "/experiments/music-player"],
-  ["09", "knob rotator", "/experiments/knob"],
-  ["10", "wallet holder", "/experiments/wallet-holder"],
-  ["11", "folder", "/experiments/folder"],
-  ["12", "profilecard", "/experiments/profile-card"],
-  ["13", "shapes", "/experiments/shapes"],
-  ["14", "gradient framework", "/experiments/gradient-framework"],
-  ["15", "ASCII lab", "/experiments/ascii-lab"],
-  ["16", "Camera control panel", "/experiments/camera-control-panel"],
-  ["17", "Camera lens", "/experiments/camera-lens"],
-  ["18", "Feature card", "/experiments/feature-card"],
-  ["19", "Delete button", "/experiments/delete-button"],
-  ["20", "Matrix Orb", "/experiments/matrix-orb"],
-  ["21", "Solana dashBoard", "/experiments/solana-dashboard"],
-  ["22", "NFT Card", "/experiments/NFT-card"],
-  ["23", "Switch button", "/experiments/switch-button"],
-  ["24", "Journal Flip", "/experiments/journal-flip"],
-  ["25", "Agent slider", "/experiments/agent-slider"],
-  ["26", "Github Heatmap", "/experiments/github-heatmap"],
-  ["27", "Keyboard", "/experiments/keyboard"],
-  ["28", "Retro Recorder", "/experiments/retro-recorder"],
-  ["29", "Comparison Slider", "/experiments/comparison-slider"],
-  ["30", "Pixel Button", "/experiments/pixel-button"],
-  ["31", "Koi Pond", "/experiments/koi-pond"],
-  ["32", "Dusty Delete", "/experiments/dusty-delete"],
-  ["33", "Copy Component", "/experiments/copy-component"],
-  ["34", "Location Tracking", "/experiments/location-tracking"],
-  ["35", "Retro Skeuomo", "/experiments/retro-skeuomo"],
-];
+import { experiments } from "../experiments/experiments";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -61,7 +25,7 @@ export default function Home() {
         </header>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {experiments.map(([number, name, path]) => (
+          {experiments.map(({ number, name, path }) => (
             <button
               key={path}
               type="button"

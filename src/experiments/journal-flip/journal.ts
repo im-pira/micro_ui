@@ -1,10 +1,17 @@
+import page01Asset from "./assets/page-01.png";
+import page02Asset from "./assets/page-02.png";
+import page03Asset from "./assets/page-03.png";
+import page04Asset from "./assets/page-04.png";
+import page05Asset from "./assets/page-05.png";
+import page06Asset from "./assets/page-06.png";
+
 export const images = [
-  "/journal/01.png",
-  "/journal/02.png",
-  "/journal/03.png",
-  "/journal/04.png",
-  "/journal/05.png",
-  "/journal/06.png",
+  page01Asset,
+  page02Asset,
+  page03Asset,
+  page04Asset,
+  page05Asset,
+  page06Asset,
 ] as const;
 
 export const PAGE_W = 1.55;

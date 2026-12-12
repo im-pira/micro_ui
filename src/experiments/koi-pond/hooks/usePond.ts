@@ -25,6 +25,7 @@ import {
   prepareFish,
   FISH_ASSETS,
 } from "../rendering/drawFish";
+import pondAsset from "../assets/background/pond.png";
 
 export function usePond() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -202,7 +203,7 @@ export function usePond() {
     );
 
     Promise.all([
-      load("/koi-pond/background/pond.png"),
+      load(pondAsset),
       ...FISH_ASSETS.map((asset) =>
         load(asset.src)
       ),

@@ -1,15 +1,20 @@
 "use client";
 import { useState } from "react";
+import avatar1Asset from "./assets/avatar-1.png";
+import avatar2Asset from "./assets/avatar-2.png";
+import avatar3Asset from "./assets/avatar-3.png";
+import avatar4Asset from "./assets/avatar-4.png";
+import avatar5Asset from "./assets/avatar-5.png";
 
-export default function ProfilePopUp() {
+export default function ProfilePopup() {
     const [open, setOpen] = useState(false);
 
     const bubbles = [
-        { size: 102, x: -108, y: -170, image: "/profile-popup/1-img.png" },
-        { size: 82, x: -40, y: -262, image: "/profile-popup/3-img.png" },
-        { size: 158, x: 56, y: -136, image: "/profile-popup/4-img.png" },
-        { size: 56, x: 86, y: -242, image: "/profile-popup/2-img.png" },
-        { size: 86, x: -82, y: -74, image: "/profile-popup/5-img.png" },
+        { size: 102, x: -108, y: -170, image: avatar1Asset },
+        { size: 82, x: -40, y: -262, image: avatar3Asset },
+        { size: 158, x: 56, y: -136, image: avatar4Asset },
+        { size: 56, x: 86, y: -242, image: avatar2Asset },
+        { size: 86, x: -82, y: -74, image: avatar5Asset },
     ];
 
     const bubbleStyle =

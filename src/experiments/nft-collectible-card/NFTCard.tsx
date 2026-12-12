@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import nftAsset from "./assets/nft.png";
 
 export default function NFTCard() {
     const cardRef = useRef<HTMLElement>(null);
@@ -57,7 +58,7 @@ export default function NFTCard() {
                 style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
                 <div className="group relative m-[7px] mr-0 flex items-center justify-center overflow-hidden rounded-[20px] bg-[#23090c]">
                     <img
-                        src="/NFT-card/nft.png"
+                        src={nftAsset}
                         alt="HAPE #67"
                         className="h-full w-full object-contain"
                     />

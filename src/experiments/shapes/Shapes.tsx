@@ -1,3 +1,5 @@
+import paperTextureAsset from "./assets/paper-texture.png";
+
 export default function Shapes() {
   const label = "mt-4 text-sm font-medium text-neutral-600"
 
@@ -26,7 +28,7 @@ export default function Shapes() {
         </div>
 
         <div className="flex flex-col items-center">
-          <div className="h-40 w-40 rounded-2xl bg-[#f5f4f1] bg-[url('/shapes/paper-texture.png')] bg-cover shadow-[6px_8px_14px_rgba(0,0,0,.14)]" />
+          <div className="h-40 w-40 rounded-2xl bg-[#f5f4f1] bg-cover shadow-[6px_8px_14px_rgba(0,0,0,.14)]" style={{ backgroundImage: `url("${paperTextureAsset}")` }} />
           <p className={label}>Texture Overlay</p>
         </div>
 

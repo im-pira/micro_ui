@@ -1,3 +1,5 @@
+import manAsset from "./assets/man.png";
+
 export default function FeatureCard() {
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_center,#f7f4ef_0%,#eee9e1_55%,#e5dfd6_100%)]">
@@ -6,7 +8,7 @@ export default function FeatureCard() {
       <div className="group relative h-[455px] w-[300px] overflow-hidden rounded-[28px] bg-black p-2.5 shadow-[0_50px_120px_rgba(0,0,0,0.34),0_20px_50px_rgba(0,0,0,0.18)] ring-1 ring-black/10 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_65px_145px_rgba(0,0,0,0.4),0_28px_70px_rgba(0,0,0,0.22)]">
         <div className="relative h-[275px] overflow-hidden rounded-[21px] bg-black">
           <img
-            src="/feature-card/man.png"
+            src={manAsset}
             alt="Fashion model"
             className="block h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
