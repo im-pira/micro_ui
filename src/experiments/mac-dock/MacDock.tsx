@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import MacDockPanel from "./MacDockPanel";
 import chromeAsset from "./assets/chrome.png";
 import cursorAsset from "./assets/cursor.png";
@@ -65,22 +65,27 @@ export default function MacDock() {
     }
   };
 
-  const getMagnification = (index: number) => {
-    if (mouseX === null) return 1;
+  useEffect(() => () => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+  }, []);
 
-    const icon = iconRefs.current[index];
-    if (!icon) return 1;
+  useLayoutEffect(() => {
+    const icons = iconRefs.current;
+    const zooms = icons.map((icon) => {
+      if (!icon || mouseX === null) return 1;
+      const rect = icon.getBoundingClientRect();
+      const center = rect.left + rect.width / 2;
+      const influence = Math.max(0, 1 - Math.abs(mouseX - center) / 120);
+      const smooth = influence * influence * (3 - 2 * influence);
+      return 1 + smooth * magnification;
+    });
 
-    const rect = icon.getBoundingClientRect();
-    const center = rect.left + rect.width / 2;
-    const distance = Math.abs(mouseX - center);
-
-    const radius = 120;
-    const influence = Math.max(0, 1 - distance / radius);
-    const smooth = influence * influence * (3 - 2 * influence);
-
-    return 1 + smooth * magnification;
-  };
+    icons.forEach((icon, index) => {
+      if (!icon) return;
+      const zoom = zooms[index];
+      icon.style.transform = `translateY(-${(zoom - 1) * 24}px) scale(${zoom})`;
+    });
+  }, [mouseX, magnification, dockSize, hovered]);
 
   return (
     <main className="relative h-screen overflow-hidden bg-[#0d0d0f]">
@@ -104,8 +109,6 @@ export default function MacDock() {
         <span className="pointer-events-none absolute inset-x-1 top-1 h-[32%] rounded-[9px] bg-gradient-to-b from-white/[0.10] to-transparent blur-[0.3px]" />
 
         {apps.map((app, index) => {
-          const zoom = getMagnification(index);
-
           return (
             <button
               key={app.name}
@@ -116,7 +119,6 @@ export default function MacDock() {
               onMouseEnter={() => setHovered(index)}
               className="group relative z-10 flex h-5 w-8 shrink-0 origin-bottom items-center justify-center"
               style={{
-                transform: `translateY(-${(zoom - 1) * 24}px) scale(${zoom})`,
                 transition: "transform 100ms cubic-bezier(0.16,1,0.3,1)",
               }}
             >
