@@ -1,29 +1,45 @@
 import { lazy } from "react";
 
+export const experimentCategories = {
+  controls: "Buttons & Controls",
+  cards: "Cards",
+  skeuomorphism: "Skeuomorphism",
+  inputs: "Inputs",
+  animations: "Animations",
+  miscellaneous: "Miscellaneous",
+};
+
+type ExperimentCategory = keyof typeof experimentCategories;
+
 export const experiments = [
-  { name: "mac doc", path: "/experiments/mac-doc", Component: lazy(() => import("./mac-dock/MacDock")) },
-  { name: "profile popup", path: "/experiments/profile-popup", Component: lazy(() => import("./profile-popup/ProfilePopup")) },
-  { name: "black card stack", path: "/experiments/blackcard-stack", Component: lazy(() => import("./black-card-stack/BlackCardStack")) },
-  { name: "voice chat expand", path: "/experiments/voice-chat-expand", Component: lazy(() => import("./voice-chat-expand/VoiceChatExpand")) },
-  { name: "search box", path: "/experiments/search-box", Component: lazy(() => import("./search-box/SearchBox")) },
-  { name: "calendar", path: "/experiments/calender", Component: lazy(() => import("./calendar/Calendar")) },
-  { name: "love toggle", path: "/experiments/love-toggle", Component: lazy(() => import("./love-toggle/LoveToggle")) },
-  { name: "knob rotator", path: "/experiments/knob", Component: lazy(() => import("./knob/Knob")) },
-  { name: "wallet holder", path: "/experiments/wallet-holder", Component: lazy(() => import("./wallet-holder/WalletHolder")) },
-  { name: "profilecard", path: "/experiments/profile-card", Component: lazy(() => import("./profile-card/ProfileCard")) },
-  { name: "ASCII lab", path: "/experiments/ascii-lab", Component: lazy(() => import("./ascii-lab/AsciiLab")) },
-  { name: "Camera control panel", path: "/experiments/camera-control-panel", Component: lazy(() => import("./camera-control-panel/CameraControlPanel")) },
-  { name: "Feature card", path: "/experiments/feature-card", Component: lazy(() => import("./feature-card/FeatureCard")) },
-  { name: "Delete button", path: "/experiments/delete-button", Component: lazy(() => import("./delete-button/DeleteButton")) },
-  { name: "Matrix Orb", path: "/experiments/matrix-orb", Component: lazy(() => import("./matrix-orb/MatrixOrb")) },
-  { name: "NFT Card", path: "/experiments/NFT-card", Component: lazy(() => import("./nft-collectible-card/NFTCard")) },
-  { name: "Switch button", path: "/experiments/switch-button", Component: lazy(() => import("./switch-button/SwitchButton")) },
-  { name: "Github Heatmap", path: "/experiments/github-heatmap", Component: lazy(() => import("./github-heatmap/GitHubContributionHeatmap")) },
-  { name: "Keyboard", path: "/experiments/keyboard", Component: lazy(() => import("./keyboard/Keyboard")) },
-  { name: "Retro Recorder", path: "/experiments/retro-recorder", Component: lazy(() => import("./retro-recorder/RetroRecorder")) },
-  { name: "Comparison Slider", path: "/experiments/comparison-slider", Component: lazy(() => import("./comparison-slider/ComparisonSlider")) },
-  { name: "Pixel Button", path: "/experiments/pixel-button", Component: lazy(() => import("./pixel-button/PixelWaveButton")) },
-  { name: "Copy Component", path: "/experiments/copy-component", Component: lazy(() => import("./copy-component/CopyComponent")) },
-  { name: "Location Tracking", path: "/experiments/location-tracking", Component: lazy(() => import("./location-tracking/LocationTracking")) },
-  { name: "Retro Skeuomo", path: "/experiments/retro-skeuomo", Component: lazy(() => import("./retro-skeuomo/RetroSkeuomo")) },
-];
+  { name: "mac doc", path: "/experiments/mac-doc", category: "skeuomorphism", Component: lazy(() => import("./mac-dock/MacDock")) },
+  { name: "profile popup", path: "/experiments/profile-popup", category: "animations", Component: lazy(() => import("./profile-popup/ProfilePopup")) },
+  { name: "black card stack", path: "/experiments/blackcard-stack", category: "cards", Component: lazy(() => import("./black-card-stack/BlackCardStack")) },
+  { name: "voice chat expand", path: "/experiments/voice-chat-expand", category: "miscellaneous", Component: lazy(() => import("./voice-chat-expand/VoiceChatExpand")) },
+  { name: "search box", path: "/experiments/search-box", category: "inputs", Component: lazy(() => import("./search-box/SearchBox")) },
+  { name: "calendar", path: "/experiments/calender", category: "inputs", Component: lazy(() => import("./calendar/Calendar")) },
+  { name: "love toggle", path: "/experiments/love-toggle", category: "controls", Component: lazy(() => import("./love-toggle/LoveToggle")) },
+  { name: "knob rotator", path: "/experiments/knob", category: "controls", Component: lazy(() => import("./knob/Knob")) },
+  { name: "wallet holder", path: "/experiments/wallet-holder", category: "skeuomorphism", Component: lazy(() => import("./wallet-holder/WalletHolder")) },
+  { name: "profilecard", path: "/experiments/profile-card", category: "cards", Component: lazy(() => import("./profile-card/ProfileCard")) },
+  { name: "ASCII lab", path: "/experiments/ascii-lab", category: "animations", Component: lazy(() => import("./ascii-lab/AsciiLab")) },
+  { name: "Camera control panel", path: "/experiments/camera-control-panel", category: "skeuomorphism", Component: lazy(() => import("./camera-control-panel/CameraControlPanel")) },
+  { name: "Feature card", path: "/experiments/feature-card", category: "cards", Component: lazy(() => import("./feature-card/FeatureCard")) },
+  { name: "Delete button", path: "/experiments/delete-button", category: "controls", Component: lazy(() => import("./delete-button/DeleteButton")) },
+  { name: "Matrix Orb", path: "/experiments/matrix-orb", category: "animations", Component: lazy(() => import("./matrix-orb/MatrixOrb")) },
+  { name: "NFT Card", path: "/experiments/NFT-card", category: "cards", Component: lazy(() => import("./nft-collectible-card/NFTCard")) },
+  { name: "Switch button", path: "/experiments/switch-button", category: "controls", Component: lazy(() => import("./switch-button/SwitchButton")) },
+  { name: "Github Heatmap", path: "/experiments/github-heatmap", category: "miscellaneous", Component: lazy(() => import("./github-heatmap/GitHubContributionHeatmap")) },
+  { name: "Keyboard", path: "/experiments/keyboard", category: "skeuomorphism", Component: lazy(() => import("./keyboard/Keyboard")) },
+  { name: "Retro Recorder", path: "/experiments/retro-recorder", category: "skeuomorphism", Component: lazy(() => import("./retro-recorder/RetroRecorder")) },
+  { name: "Comparison Slider", path: "/experiments/comparison-slider", category: "inputs", Component: lazy(() => import("./comparison-slider/ComparisonSlider")) },
+  { name: "Pixel Button", path: "/experiments/pixel-button", category: "controls", Component: lazy(() => import("./pixel-button/PixelWaveButton")) },
+  { name: "Copy Component", path: "/experiments/copy-component", category: "controls", Component: lazy(() => import("./copy-component/CopyComponent")) },
+  { name: "Location Tracking", path: "/experiments/location-tracking", category: "miscellaneous", Component: lazy(() => import("./location-tracking/LocationTracking")) },
+  { name: "Retro Skeuomo", path: "/experiments/retro-skeuomo", category: "skeuomorphism", Component: lazy(() => import("./retro-skeuomo/RetroSkeuomo")) },
+] satisfies {
+  name: string;
+  path: string;
+  category: ExperimentCategory;
+  Component: ReturnType<typeof lazy>;
+}[];
