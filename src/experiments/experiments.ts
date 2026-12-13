@@ -26,6 +26,7 @@ export const experiments = [
   { name: "Camera control panel", path: "/experiments/camera-control-panel", category: "skeuomorphism", Component: lazy(() => import("./camera-control-panel/CameraControlPanel")) },
   { name: "Feature card", path: "/experiments/feature-card", category: "cards", Component: lazy(() => import("./feature-card/FeatureCard")) },
   { name: "Delete button", path: "/experiments/delete-button", category: "controls", Component: lazy(() => import("./delete-button/DeleteButton")) },
+  { name: "Dust Delete Button", path: "/experiments/dust-delete-button", category: "controls", Component: lazy(() => import("./dust-delete-button/DustDeleteButton")) },
   { name: "Matrix Orb", path: "/experiments/matrix-orb", category: "animations", Component: lazy(() => import("./matrix-orb/MatrixOrb")) },
   { name: "NFT Card", path: "/experiments/NFT-card", category: "cards", Component: lazy(() => import("./nft-collectible-card/NFTCard")) },
   { name: "Switch button", path: "/experiments/switch-button", category: "controls", Component: lazy(() => import("./switch-button/SwitchButton")) },

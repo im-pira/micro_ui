@@ -1,0 +1,32 @@
+.dust-delete-wave {
+  mask-image: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H9C9 8 16 10 16 18S5 28 5 34Q5 38 12 40H0Z'/%3E%3C/svg%3E");
+  mask-size: calc(100% - 15px) 100%, 16px 100%;
+  mask-position: left center, right center;
+  mask-repeat: no-repeat;
+}
+
+.dust-delete-surface[data-dissolving] {
+  mask-image: linear-gradient(to right, transparent 42%, #000 58%);
+  mask-size: 250% 100%;
+  mask-position: var(--dust-mask-position, 100%) 0;
+  mask-repeat: no-repeat;
+}
+
+.dust-delete-surface[data-dust-fallback] {
+  animation: dust-delete-fade 900ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dust-delete-wave {
+    mask-image: none;
+  }
+
+  .dust-delete-surface[data-dissolving] {
+    mask-image: none;
+    animation: dust-delete-fade 220ms ease-out forwards;
+  }
+}
+
+@keyframes dust-delete-fade {
+  to { opacity: 0; }
+}
