@@ -35,6 +35,7 @@ export const experiments = [
   { name: "Comparison Slider", path: "/experiments/comparison-slider", category: "inputs", Component: lazy(() => import("./comparison-slider/ComparisonSlider")) },
   { name: "Pixel Button", path: "/experiments/pixel-button", category: "controls", Component: lazy(() => import("./pixel-button/PixelWaveButton")) },
   { name: "Copy Component", path: "/experiments/copy-component", category: "controls", Component: lazy(() => import("./copy-component/CopyComponent")) },
+  { name: "Glow Button", path: "/experiments/glow-button", category: "controls", Component: lazy(() => import("./glow-button/GlowButton")) },
   { name: "Location Tracking", path: "/experiments/location-tracking", category: "miscellaneous", Component: lazy(() => import("./location-tracking/LocationTracking")) },
   { name: "Retro Skeuomo", path: "/experiments/retro-skeuomo", category: "skeuomorphism", Component: lazy(() => import("./retro-skeuomo/RetroSkeuomo")) },
 ] satisfies {

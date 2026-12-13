@@ -1,0 +1,39 @@
+.glow-button-rim {
+  container-type: size;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.glow-button-rim::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Keep the gradient larger than the button's diagonal at every angle. */
+  width: calc(100cqw + 100cqh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 45deg,
+    transparent 0deg,
+    #766dff 15deg,
+    #8aeeff 33deg,
+    #d7b8ff 48deg,
+    #ff82a3 62deg,
+    #ffd097 77deg,
+    transparent 96deg
+  );
+  animation: glow-button-orbit var(--glow-button-duration, 2400ms) linear infinite paused;
+}
+
+@keyframes glow-button-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glow-button:enabled:hover .glow-button-rim::before {
+    animation-play-state: running;
+  }
+}
