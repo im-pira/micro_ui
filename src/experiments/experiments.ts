@@ -37,6 +37,7 @@ export const experiments = [
   { name: "Pixel Button", path: "/experiments/pixel-button", category: "controls", Component: lazy(() => import("./pixel-button/PixelWaveButton")) },
   { name: "Copy Component", path: "/experiments/copy-component", category: "controls", Component: lazy(() => import("./copy-component/CopyComponent")) },
   { name: "Glow Button", path: "/experiments/glow-button", category: "controls", Component: lazy(() => import("./glow-button/GlowButton")) },
+  { name: "GitHub Star Button", path: "/experiments/github-star-button", category: "controls", Component: lazy(() => import("./github-star-button/GitHubStarButton")) },
   { name: "Location Tracking", path: "/experiments/location-tracking", category: "miscellaneous", Component: lazy(() => import("./location-tracking/LocationTracking")) },
   { name: "Retro Skeuomo", path: "/experiments/retro-skeuomo", category: "skeuomorphism", Component: lazy(() => import("./retro-skeuomo/RetroSkeuomo")) },
 ] satisfies {
