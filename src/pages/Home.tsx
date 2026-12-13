@@ -25,7 +25,7 @@ export default function Home() {
         </header>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {experiments.map(({ number, name, path }) => (
+          {experiments.map(({ name, path }, index) => (
             <button
               key={path}
               type="button"
@@ -48,7 +48,7 @@ export default function Home() {
               <div className="relative flex h-full flex-col justify-between">
                 <div className="flex items-start justify-between">
                   <span className="text-xs tracking-[.15em] text-white/25">
-                    {number}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span className="-translate-x-1 text-lg text-white/25 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
