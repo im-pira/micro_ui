@@ -42,6 +42,7 @@ export const experiments = [
   { name: "Retro Skeuomo", path: "/experiments/retro-skeuomo", category: "skeuomorphism", Component: lazy(() => import("./retro-skeuomo/RetroSkeuomo")) },
   { name: "Submit Button", path: "/experiments/submit-button", category: "controls", Component: lazy(() => import("./submit-button/SubmitButton")) },
   { name: "Prismatic Glow Button", path: "/experiments/prismatic-glow-button", category: "controls", Component: lazy(() => import("./prismatic-glow-button/PrismaticGlowButton")) },
+  { name: "Morphing Music Button", path: "/experiments/morphing-music-button", category: "controls", Component: lazy(() => import("./morphing-music-button/MorphingMusicButton")) },
 ] satisfies {
   name: string;
   path: string;
