@@ -40,6 +40,7 @@ export const experiments = [
   { name: "GitHub Star Button", path: "/experiments/github-star-button", category: "controls", Component: lazy(() => import("./github-star-button/GitHubStarButton")) },
   { name: "Location Tracking", path: "/experiments/location-tracking", category: "miscellaneous", Component: lazy(() => import("./location-tracking/LocationTracking")) },
   { name: "Retro Skeuomo", path: "/experiments/retro-skeuomo", category: "skeuomorphism", Component: lazy(() => import("./retro-skeuomo/RetroSkeuomo")) },
+  { name: "Submit Button", path: "/experiments/submit-button", category: "controls", Component: lazy(() => import("./submit-button/SubmitButton")) },
 ] satisfies {
   name: string;
   path: string;
