@@ -1,0 +1,182 @@
+.submit-stage {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.submit-button-wrap {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  isolation: isolate;
+}
+
+.submit-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 126px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #252527;
+  border-radius: 13px;
+  background: #0c0c0d;
+  box-shadow:
+    inset 0 1px #ffffff10,
+    inset 0 -1px #000,
+    0 2px 5px #000b;
+  color: #fafafa;
+  font: 500 14px/1 "Manrope", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .submit-button[aria-disabled="false"]:hover {
+    background-color: #131314;
+  }
+}
+
+.submit-button[aria-disabled="false"]:active {
+  transform: scale(0.97);
+}
+
+.submit-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.submit-button:focus-visible {
+  outline: 2px solid #898991;
+  outline-offset: 4px;
+}
+
+.submit-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  perspective: 180px;
+}
+
+.submit-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  backface-visibility: hidden;
+  transform: translateY(38%) rotateX(-76deg);
+  transition:
+    transform 560ms var(--ease-in-out, ease-in-out),
+    opacity 350ms ease;
+}
+
+.submit-face-label,
+:is([data-phase="celebrating"], [data-phase="success"]) .submit-face-loading {
+  transform: translateY(-38%) rotateX(76deg);
+}
+
+[data-phase="idle"] .submit-face-label,
+[data-phase="loading"] .submit-face-loading,
+[data-phase="success"] .submit-face-success {
+  opacity: 1;
+  transform: translateY(0) rotateX(0);
+}
+
+.submit-face-loading,
+.submit-face-success {
+  gap: 6px;
+}
+
+.submit-face-loading i {
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+}
+
+:is([data-phase="loading"], [data-phase="celebrating"]) .submit-face-loading i {
+  animation: submit-dot 1460ms ease-in-out infinite both;
+}
+
+:is([data-phase="loading"], [data-phase="celebrating"]) .submit-face-loading i:nth-child(2) {
+  animation-delay: 220ms;
+}
+
+:is([data-phase="loading"], [data-phase="celebrating"]) .submit-face-loading i:nth-child(3) {
+  animation-delay: 440ms;
+}
+
+@keyframes submit-dot {
+  0%, 100% { opacity: 0.44; transform: translateY(1px) scale(0.86); }
+  30% { opacity: 1; transform: translateY(-3px) scale(1.17); }
+  64% { opacity: 0.62; transform: translateY(0) scale(0.95); }
+}
+
+.submit-face-success svg {
+  width: 14px;
+  height: 14px;
+  stroke: #a2e3b4;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.submit-face-success path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+[data-phase="success"] .submit-face-success path {
+  animation: submit-check 510ms var(--ease-in-out, ease-in-out) 155ms both;
+}
+
+[data-phase="idle"] .submit-face-success path {
+  stroke-dashoffset: 0;
+}
+
+@keyframes submit-check {
+  to { stroke-dashoffset: 0; }
+}
+
+.submit-confetti {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.submit-confetti > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  border-radius: 1px;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit-button[aria-disabled="false"]:active,
+  .submit-button .submit-face {
+    transform: none;
+  }
+
+  .submit-face {
+    transition-property: opacity;
+  }
+
+  .submit-confetti {
+    display: none;
+  }
+
+  :is([data-phase="loading"], [data-phase="celebrating"]) .submit-face-loading i,
+  [data-phase="success"] .submit-face-success path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
