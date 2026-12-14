@@ -1,0 +1,192 @@
+.prismatic-stage {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse 360px 210px at center, #0d0d0d, #070707 68%, #050505);
+}
+
+.prismatic-button {
+  --prismatic-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --prismatic-bezel-size: 48px;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 62px;
+  block-size: 62px;
+  padding: 6px;
+  border: 1px solid #2c2c2c;
+  border-radius: 50%;
+  background: linear-gradient(174deg, #272727, #1e1e1e 42%, #151515 96%);
+  box-shadow:
+    inset 0 1px 1px #ffffff1b,
+    inset 0 -2px 2px #0009,
+    0 0 0 1px #000b,
+    0 4px 8px #000b,
+    0 14px 30px -10px #000e;
+  color: #fafafa;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--prismatic-ease), box-shadow 220ms ease;
+}
+
+.prismatic-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px #ffffff26, inset 0 -1px 1px #0009, 0 0 0 1px #08080891;
+  background:
+    radial-gradient(ellipse 76px 16px at 30% 0%, #ffffff12, transparent),
+    radial-gradient(ellipse 52px 40px at 19% 46%, #ffffff0b, transparent);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity 220ms var(--prismatic-ease);
+}
+
+.prismatic-button__bezel {
+  position: relative;
+  inline-size: var(--prismatic-bezel-size);
+  block-size: var(--prismatic-bezel-size);
+  border-radius: 50%;
+  background: #030303;
+  box-shadow: 0 0 0 1px #131313, 0 2px 5px #0009, inset 0 1px #ffffff23;
+}
+
+.prismatic-button__halo,
+.prismatic-button__light {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: calc(var(--prismatic-bezel-size) * 2);
+  block-size: calc(var(--prismatic-bezel-size) * 2);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.prismatic-button__halo {
+  z-index: 2;
+  opacity: 0.82;
+  filter: blur(2.5px);
+  mask-image: radial-gradient(circle closest-side, transparent 29%, #000 43% 51%, transparent 65%);
+  mix-blend-mode: screen;
+  transition: opacity 220ms var(--prismatic-ease);
+}
+
+.prismatic-button__lens {
+  position: absolute;
+  z-index: 1;
+  inset: 2.8px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 24% -10%, #6464648a, transparent 69%),
+    linear-gradient(143deg, #414141, #333 53%, #262626);
+  box-shadow:
+    0 0 0 0.55px #161616,
+    inset 0 1px 1px #ffffff3d,
+    inset 0 -1px 1px #b7b7b72e,
+    inset 0 -3px 5px #0005;
+  color: #fafafa;
+  transition: transform 160ms var(--prismatic-ease);
+}
+
+.prismatic-button__lens::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 43%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 75% 100% at 37% 0%, #ffffff1f, transparent 85%);
+  pointer-events: none;
+}
+
+.prismatic-button__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  filter: drop-shadow(0 1px 3px #000a);
+  transition: transform 180ms var(--prismatic-ease);
+}
+
+.prismatic-button__icon svg {
+  max-inline-size: 58%;
+  max-block-size: 58%;
+}
+
+.prismatic-button__home {
+  display: block;
+  width: 29px;
+  height: 26px;
+  transform: scale(0.72);
+  background: linear-gradient(144deg, #fff 6%, #eee 29%, #bcbcbc 53%, #e0e0e0 81%, #fff);
+  clip-path: path("M 13.5 1 Q 14.5 0 15.5 1 L 28.4 12.5 Q 29.5 13.7 27.9 13.7 H 25 V 23 Q 25 25 23 25 H 19 Q 17.5 25 17.5 23.5 V 16.2 H 11.5 V 23.5 Q 11.5 25 10 25 H 6 Q 4 25 4 23 V 13.7 H 1.1 Q -0.4 13.7 0.7 12.5 Z");
+}
+
+.prismatic-button:focus-visible {
+  outline: 2px solid #bfbfbf;
+  outline-offset: 5px;
+}
+
+.prismatic-button:focus-visible::before {
+  opacity: 1;
+}
+
+.prismatic-button:focus-visible .prismatic-button__halo {
+  opacity: 0.9;
+}
+
+.prismatic-button[data-active] {
+  box-shadow:
+    inset 0 2px 4px #0007,
+    inset 0 -1px #ffffff10,
+    0 0 0 1px #000b,
+    0 2px 5px #000b,
+    0 8px 18px -8px #000d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prismatic-button:enabled:hover {
+    transform: translateY(-2px);
+  }
+
+  .prismatic-button:enabled:hover::before {
+    opacity: 1;
+  }
+
+  .prismatic-button:enabled:hover .prismatic-button__halo {
+    opacity: 0.9;
+  }
+
+  .prismatic-button:enabled:hover .prismatic-button__icon {
+    transform: translateY(-1px) scale(1.035);
+  }
+}
+
+.prismatic-button:enabled:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.prismatic-button:enabled:active .prismatic-button__lens {
+  transform: scale(0.96);
+}
+
+.prismatic-button:enabled:active .prismatic-button__icon {
+  transform: scale(0.96);
+}
+
+.prismatic-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prismatic-button:enabled:is(:hover, :active),
+  .prismatic-button:enabled:is(:hover, :active) :is(.prismatic-button__lens, .prismatic-button__icon) {
+    transform: none;
+  }
+}
