@@ -1,0 +1,121 @@
+.frosted-cubes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse at 100% 83%, #fff2da 1%, #ffe4ab 17%, transparent 46%),
+    radial-gradient(ellipse at 4% 7%, #f6e5ec 5%, #f1bbcc 19%, transparent 48%),
+    linear-gradient(136deg, #efb9ca 12%, #ee8e98 29%, #ee513e 50%, #fb8638 68%, #ffc45e 81%, #fff2df 98%);
+}
+
+.frosted-cubes::after {
+  position: absolute;
+  inset: 0;
+  background: url("./assets/frost-grain.png") repeat;
+  background-size: 40px 40px;
+  mix-blend-mode: soft-light;
+  opacity: .07;
+  pointer-events: none;
+  content: "";
+}
+
+.frosted-cubes__light {
+  position: absolute;
+  inset: 0;
+  filter: blur(15px) saturate(1.16);
+}
+
+.frosted-cubes__cloud {
+  position: absolute;
+  display: block;
+  border-radius: 53% 47% 38% 62% / 47% 59% 41% 53%;
+  animation-duration: var(--glass-loop-duration);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.frosted-cubes__cloud--coral {
+  top: 26%;
+  left: -10%;
+  width: 78%;
+  height: 66%;
+  background: radial-gradient(ellipse at 49% 53%, #eb402f 16%, #f5533e 44%, #ff72556e 68%, transparent 80%);
+  animation-name: frosted-cubes-coral;
+}
+
+.frosted-cubes__cloud--rose {
+  top: 1%;
+  left: 46%;
+  width: 64%;
+  height: 59%;
+  background: radial-gradient(ellipse at 54% 47%, #ee6c7d 13%, #fa9daf8a 42%, transparent 74%);
+  animation-name: frosted-cubes-rose;
+}
+
+.frosted-cubes__cloud--gold {
+  top: 32%;
+  left: 49%;
+  width: 67%;
+  height: 65%;
+  background: radial-gradient(ellipse at 54% 45%, #ff9d2a 15%, #ffbd4d 39%, #ffd88366 63%, transparent 77%);
+  animation-name: frosted-cubes-gold;
+}
+
+.frosted-cubes[data-paused] .frosted-cubes__cloud {
+  animation-play-state: paused;
+}
+
+.frosted-cubes__grid {
+  --tile: 20cqw;
+  position: absolute;
+  top: -8%;
+  left: -12.5%;
+  display: grid;
+  grid-template-columns: repeat(var(--glass-grid-size), var(--tile));
+  grid-auto-rows: var(--tile);
+  gap: 1px;
+}
+
+.frosted-cubes__tile {
+  --glaze: #ffffff10;
+  border: 1px solid #ffffff27;
+  border-radius: 13%;
+  background:
+    radial-gradient(ellipse at 37% 25%, #ffffff23, transparent 76%),
+    linear-gradient(145deg, #ffffff31 0%, var(--glaze) 39% 64%, #611f2908 100%);
+  box-shadow:
+    inset 0 1px 1px #ffffff9c,
+    inset 1px 0 2px #ffffff53,
+    inset -1px -2px 3px #8a413026,
+    inset 0 4px 7px -4px #ffffff99,
+    0 1px 2px #71302e34;
+}
+
+.frosted-cubes__tile:nth-child(3n + 2) { --glaze: #ffffff1e; }
+.frosted-cubes__tile:nth-child(5n) { --glaze: #ffffff28; }
+
+@keyframes frosted-cubes-coral {
+  0%, 100% { transform: translate(0, 0) rotate(-21deg) scale(1.18, .92); }
+  28% { transform: translate(20%, -32%) rotate(14deg) scale(.87, 1.19); }
+  56% { transform: translate(48%, -52%) rotate(47deg) scale(.86, .96); }
+  79% { transform: translate(29%, -18%) rotate(11deg) scale(1.24, .81); }
+}
+
+@keyframes frosted-cubes-rose {
+  0%, 100% { transform: translate(0, 0) rotate(24deg); }
+  29% { transform: translate(-40%, -12%) rotate(-16deg) scale(1.14, .82); }
+  58% { transform: translate(-57%, 39%) rotate(-47deg) scale(.77, 1.22); }
+  81% { transform: translate(-19%, 26%) rotate(-5deg) scale(1.1, .88); }
+}
+
+@keyframes frosted-cubes-gold {
+  0%, 100% { transform: translate(0, 0) rotate(-15deg) scale(1.1, .92); }
+  34% { transform: translate(-14%, 5%) rotate(10deg) scale(1.2, .78); }
+  64% { transform: translate(-29%, -44%) rotate(43deg) scale(.79, 1.2); }
+  84% { transform: translate(1%, -24%) rotate(9deg) scale(.95, 1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frosted-cubes__cloud { animation: none; }
+}
