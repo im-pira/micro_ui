@@ -44,6 +44,7 @@ export const experiments = [
   { name: "Prismatic Glow Button", path: "/experiments/prismatic-glow-button", category: "controls", Component: lazy(() => import("./prismatic-glow-button/PrismaticGlowButton")) },
   { name: "Morphing Music Button", path: "/experiments/morphing-music-button", category: "controls", Component: lazy(() => import("./morphing-music-button/MorphingMusicButton")) },
   { name: "Hover Reveal Card", path: "/experiments/hover-reveal-card", category: "cards", Component: lazy(() => import("./hover-reveal-card/HoverRevealCardDemo")) },
+  { name: "Refractive Card Carousel", path: "/experiments/refractive-card-carousel", category: "animations", Component: lazy(() => import("./refractive-card-carousel/RefractiveCardCarousel")) },
 ] satisfies {
   name: string;
   path: string;
