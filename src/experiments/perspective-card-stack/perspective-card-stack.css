@@ -1,0 +1,164 @@
+@property --perspective-rise {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --perspective-forward {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.perspective-stack-page {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: clip;
+  background: #000;
+}
+
+.perspective-stack {
+  --stack-ease: cubic-bezier(.22, 1, .36, 1);
+  --stack-duration: 530ms;
+  --camera-distance: 189cqw;
+  --front-depth-ratio: .042;
+  --compact-ratio: .75;
+  position: relative;
+  width: min(84%, 86.8svh, 679px);
+  aspect-ratio: 970 / 780;
+  container-type: inline-size;
+  font-family: Arial, sans-serif;
+}
+
+.perspective-stack__interaction {
+  --expanded: 0;
+  position: absolute;
+  inset: 11.25% 21%;
+}
+
+.perspective-stack__slot {
+  --x: calc(var(--expanded) * var(--fan-x));
+  --y: calc((1 - var(--expanded)) * (var(--rest-y) + 3.7cqw) * var(--compact-ratio));
+  --scale: calc(var(--rest-scale) + var(--expanded) * (var(--fan-scale) - var(--rest-scale)));
+  --angle: calc(var(--expanded) * -55deg);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(45.6cqw * var(--compact-ratio));
+  aspect-ratio: 442 / 336;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(var(--scale)) perspective(var(--camera-distance)) rotateY(var(--angle));
+  transform-origin: center;
+  transform-style: preserve-3d;
+  transition: transform var(--stack-duration) var(--stack-ease);
+  pointer-events: none;
+}
+
+.perspective-stack__slot[data-slot="0"] {
+  --rest-y: 0cqw;
+  --rest-scale: 1;
+  --fan-x: calc(-13.2cqw * var(--compact-ratio));
+  --fan-scale: 1;
+}
+
+.perspective-stack__slot[data-slot="1"] {
+  --rest-y: -5.8cqw;
+  --rest-scale: .898;
+  --fan-x: 0cqw;
+  --fan-scale: .98;
+}
+
+.perspective-stack__slot[data-slot="2"] {
+  --rest-y: -10.55cqw;
+  --rest-scale: .817;
+  --fan-x: calc(12.2cqw * var(--compact-ratio));
+  --fan-scale: .91;
+}
+
+.perspective-stack__interaction:is(:has(:focus-visible, [data-in-motion]), [data-expanded]) {
+  --expanded: 1;
+}
+
+.perspective-stack__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-style: preserve-3d;
+}
+
+.perspective-stack__face {
+  /* Convert the centered presentation point into the fanned card's local plane. */
+  --front-depth: calc(var(--camera-distance) * var(--front-depth-ratio));
+  --center-offset: calc(-1 * var(--fan-x) * (1 - var(--front-depth-ratio)) / var(--fan-scale));
+  --front-x: calc(cos(var(--angle)) * var(--center-offset) - sin(var(--angle)) * var(--front-depth));
+  --front-z: calc(sin(var(--angle)) * var(--center-offset) + cos(var(--angle)) * var(--front-depth));
+  --front-grow: clamp(0, calc((var(--perspective-forward) - .48) / .52), 1);
+  --depth-scale: calc(1 + var(--perspective-forward) * (1 / var(--fan-scale) - 1));
+  --front-scale: calc(1 + var(--front-grow) * (1 / var(--compact-ratio) - 1));
+  position: absolute;
+  inset: 0;
+  border-radius: calc(2cqw * var(--compact-ratio));
+  background: #232323;
+  pointer-events: none;
+  transform: translate3d(
+    calc(var(--perspective-forward) * var(--front-x)),
+    calc(var(--perspective-rise) * -9.8cqw + var(--perspective-forward) * 5.9cqw),
+    calc(var(--perspective-forward) * var(--front-z))
+  ) rotateY(calc(var(--perspective-forward) * -1 * var(--angle))) scale(calc(var(--depth-scale) * var(--front-scale)));
+  transform-origin: center;
+}
+
+.perspective-stack__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.perspective-stack__label {
+  position: absolute;
+  bottom: calc(100% + 1.2cqw);
+  left: 50%;
+  color: #bebebe;
+  font-size: clamp(8px, 1.32cqw, 10px);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: clamp(0, calc(var(--perspective-rise) * 1.6 - .6), 1);
+  transform: translate(-50%, calc((1 - var(--perspective-rise)) * 60%));
+  pointer-events: none;
+}
+
+.perspective-stack__card:focus-visible {
+  outline: none;
+}
+
+.perspective-stack__card:focus-visible .perspective-stack__face {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .perspective-stack__interaction:hover {
+    --expanded: 1;
+  }
+
+  .perspective-stack__card:hover .perspective-stack__face {
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perspective-stack {
+    --stack-duration: 0ms;
+  }
+}

@@ -46,6 +46,7 @@ export const experiments = [
   { name: "Hover Reveal Card", path: "/experiments/hover-reveal-card", category: "cards", Component: lazy(() => import("./hover-reveal-card/HoverRevealCardDemo")) },
   { name: "Refractive Card Carousel", path: "/experiments/refractive-card-carousel", category: "animations", Component: lazy(() => import("./refractive-card-carousel/RefractiveCardCarousel")) },
   { name: "Photo Box", path: "/experiments/photo-box", category: "skeuomorphism", Component: lazy(() => import("./photo-box/PhotoBox")) },
+  { name: "Perspective Card Stack", path: "/experiments/perspective-card-stack", category: "cards", Component: lazy(() => import("./perspective-card-stack/PerspectiveCardStack")) },
 ] satisfies {
   name: string;
   path: string;
