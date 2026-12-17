@@ -50,6 +50,7 @@ export const experiments = [
   { name: "Stamp Gallery", path: "/experiments/stamp-gallery", category: "cards", Component: lazy(() => import("./stamp-gallery/StampGallery")) },
   { name: "Tideline Cloth Poster", path: "/experiments/red-cloth-poster", category: "animations", Component: lazy(() => import("./red-cloth-poster/RedClothPoster")) },
   { name: "Tear-Off Boarding Pass", path: "/experiments/tear-off-boarding-pass", category: "cards", Component: lazy(() => import("./tear-off-boarding-pass/TearOffBoardingPass")) },
+  { name: "Contact Highlight Card", path: "/experiments/contact-highlight-card", category: "cards", Component: lazy(() => import("./contact-highlight-card/ContactHighlightCard")) },
 ] satisfies {
   name: string;
   path: string;
