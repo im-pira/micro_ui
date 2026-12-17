@@ -48,6 +48,7 @@ export const experiments = [
   { name: "Photo Box", path: "/experiments/photo-box", category: "skeuomorphism", Component: lazy(() => import("./photo-box/PhotoBox")) },
   { name: "Perspective Card Stack", path: "/experiments/perspective-card-stack", category: "cards", Component: lazy(() => import("./perspective-card-stack/PerspectiveCardStack")) },
   { name: "Stamp Gallery", path: "/experiments/stamp-gallery", category: "cards", Component: lazy(() => import("./stamp-gallery/StampGallery")) },
+  { name: "Tideline Cloth Poster", path: "/experiments/red-cloth-poster", category: "animations", Component: lazy(() => import("./red-cloth-poster/RedClothPoster")) },
 ] satisfies {
   name: string;
   path: string;
