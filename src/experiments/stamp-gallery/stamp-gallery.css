@@ -1,0 +1,417 @@
+.stamp-gallery {
+  --stamp-paper: url("./assets/grain.png");
+  --stamp-cut: url("./assets/perforations.png");
+  --stamp-ease: cubic-bezier(.22, .74, .23, 1);
+  --stamp-mono: "Courier New", monospace;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  background: #f7f4ed;
+  font-family: var(--stamp-mono);
+}
+
+.stamp-gallery::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--stamp-paper) repeat;
+  background-size: 110px;
+  mix-blend-mode: soft-light;
+  opacity: .17;
+  pointer-events: none;
+  content: "";
+}
+
+.stamp-gallery__scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 954px);
+  height: 100%;
+  translate: -50% -50%;
+  container-type: inline-size;
+}
+
+.stamp-gallery__item {
+  --stamp-width: clamp(77px, 13.8cqw, 132px);
+  position: absolute;
+  z-index: var(--stamp-layer);
+  top: calc(50% + var(--stamp-width) * var(--stamp-y));
+  left: calc(50% + var(--stamp-width) * var(--stamp-x));
+  width: var(--stamp-width);
+  aspect-ratio: 318 / 394;
+  translate: -50% -50%;
+  transition: filter 250ms var(--stamp-ease), opacity 200ms var(--stamp-ease);
+}
+
+.stamp-gallery__item[data-slot="0"] {
+  --stamp-x: -.42;
+  --stamp-y: 1.18;
+  --stamp-rotation: -42deg;
+  --stamp-layer: 1;
+}
+
+.stamp-gallery__item[data-slot="1"] {
+  --stamp-x: -.08;
+  --stamp-y: .54;
+  --stamp-rotation: -15deg;
+  --stamp-layer: 2;
+}
+
+.stamp-gallery__item[data-slot="2"] {
+  --stamp-x: .69;
+  --stamp-y: .23;
+  --stamp-rotation: 15deg;
+  --stamp-layer: 3;
+}
+
+.stamp-gallery__item[data-active] {
+  --stamp-lift: -4px;
+  --stamp-zoom: 1.035;
+  z-index: 4;
+}
+
+.stamp-gallery__scene[data-inspecting] .stamp-gallery__item:not([data-active]) {
+  filter: blur(clamp(3px, .65cqw, 6px));
+  opacity: .81;
+}
+
+.stamp-gallery__item[data-source] {
+  visibility: hidden;
+}
+
+.stamp-gallery__trigger {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  touch-action: manipulation;
+  outline-offset: 6px;
+  transform: rotate(var(--stamp-rotation));
+}
+
+.stamp-gallery__tilt,
+.stamp-gallery__preview-tilt {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  transform: translateY(var(--stamp-lift, 0)) scale(var(--stamp-zoom, 1)) perspective(480px)
+    rotateX(var(--stamp-pitch, 0deg)) rotateY(var(--stamp-yaw, 0deg));
+  transition: transform 245ms var(--stamp-ease), filter 245ms var(--stamp-ease);
+  filter: drop-shadow(0 1px 1px #44372446) drop-shadow(0 8px 10px #473e3041);
+}
+
+.stamp-gallery__item[data-active] .stamp-gallery__tilt {
+  filter: drop-shadow(0 1px 1px #54463757) drop-shadow(1px 6px 5px #46382942) drop-shadow(3px 15px 14px #463a3039);
+}
+
+.stamp-gallery__face {
+  --paper-shade: #eeece5;
+  --stamp-sheen: #fff3d149;
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  container-type: inline-size;
+  mask: var(--stamp-cut) center / 100% 100% no-repeat;
+  background: var(--paper-shade);
+  color: #242620;
+}
+
+.stamp-gallery__face[data-art="new-craft"] {
+  --paper-shade: #e1e1d4;
+  --stamp-sheen: #fff1b875;
+}
+
+.stamp-gallery__face img,
+.stamp-gallery__kensho {
+  position: absolute;
+  inset: 8.4% 8.4%;
+  width: 83.2%;
+  height: 83.2%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+}
+
+.stamp-gallery__face[data-art="new-craft"] img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: saturate(.79) brightness(1.13);
+  transition: filter 245ms var(--stamp-ease);
+}
+
+.stamp-gallery__item[data-active] .stamp-gallery__face[data-art="new-craft"] img {
+  filter: saturate(1.04) brightness(1.06);
+}
+
+.stamp-gallery__preview-tilt .stamp-gallery__face[data-art="new-craft"] img {
+  filter: none;
+}
+
+.stamp-gallery__sampled-light {
+  --foil-x: clamp(0, calc((var(--stamp-light-u, .44) - .15) / .72), 1);
+  --foil-y: clamp(0, calc((var(--stamp-light-v, .36) - .12) / .75), 1);
+  --foil-lower-right: calc(var(--foil-x) * var(--foil-y));
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 245ms var(--stamp-ease);
+}
+
+/* Composite the two rows of sampled lighting as a bilinear blend. */
+.stamp-gallery__sampled-light img:nth-child(2) {
+  opacity: var(--foil-x);
+}
+
+.stamp-gallery__sampled-light img:nth-child(3) {
+  opacity: calc(var(--foil-y) * (1 - var(--foil-x)) / max(.001, 1 - var(--foil-lower-right)));
+}
+
+.stamp-gallery__sampled-light img:nth-child(4) {
+  opacity: var(--foil-lower-right);
+}
+
+.stamp-gallery__item[data-active] .stamp-gallery__sampled-light,
+.stamp-gallery__preview-tilt .stamp-gallery__sampled-light {
+  opacity: 1;
+}
+
+.stamp-gallery__face::before,
+.stamp-gallery__face::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.stamp-gallery__face::before {
+  z-index: 1;
+  background: var(--stamp-paper) repeat;
+  background-size: clamp(60px, 45cqw, 130px);
+  mix-blend-mode: soft-light;
+  opacity: .27;
+}
+
+.stamp-gallery__face::after {
+  z-index: 2;
+  opacity: 0;
+  background:
+    linear-gradient(113deg, transparent 9%, #fcecc422 26%, var(--stamp-sheen) 43%, #fcecc452 54%, #e6edb42e 66%, transparent 87%),
+    linear-gradient(157deg, #fae6bd23, transparent 31%, #c1dab526 53%, #f5ddab33 69%, transparent 95%),
+    linear-gradient(126deg, #f2ceac23, transparent 28%, #bfd5d521 82%, transparent);
+  background-size: 155% 130%, 135% 155%, 100% 100%;
+  background-position: var(--stamp-light-x, 44%) var(--stamp-light-y, 36%),
+    calc(100% - var(--stamp-light-x, 44%)) var(--stamp-light-y, 36%), center;
+  mix-blend-mode: normal;
+  transition: opacity 260ms var(--stamp-ease);
+}
+
+.stamp-gallery__item[data-active] .stamp-gallery__face::after {
+  opacity: 1;
+}
+
+.stamp-gallery__preview-tilt .stamp-gallery__face::after {
+  opacity: .8;
+}
+
+.stamp-gallery__face:is([data-art="specimen"], [data-art="kensho"])::after {
+  background:
+    linear-gradient(113deg, #0d101329 12%, #1e252740 32%, #747b7e20 45%, #d7dbde35 51%, #51595d2c 59%, #0e131637 74%, transparent 94%),
+    linear-gradient(157deg, #32373b29, transparent 48%, #24292d21 84%);
+  background-size: 155% 130%, 135% 155%;
+  background-position: var(--stamp-light-x, 44%) var(--stamp-light-y, 36%),
+    calc(100% - var(--stamp-light-x, 44%)) var(--stamp-light-y, 36%);
+}
+
+.stamp-gallery__item[data-active] .stamp-gallery__face[data-art="new-craft"]::after,
+.stamp-gallery__preview-tilt .stamp-gallery__face[data-art="new-craft"]::after {
+  opacity: 0;
+}
+
+.stamp-gallery__flecks {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: url("./assets/foil-flecks.png") repeat;
+  background-size: clamp(92px, 76cqw, 180px);
+  background-position: calc(var(--stamp-light-x, 44%) * .16) calc(var(--stamp-light-y, 36%) * .16);
+  mask: linear-gradient(113deg, transparent 12%, #0005 29%, #000 47%, #0009 64%, transparent 89%)
+    var(--stamp-light-x, 44%) var(--stamp-light-y, 36%) / 145% 135% no-repeat;
+  transition: opacity 220ms var(--stamp-ease);
+}
+
+.stamp-gallery__item[data-active] .stamp-gallery__flecks {
+  opacity: .92;
+}
+
+.stamp-gallery__preview-tilt .stamp-gallery__flecks {
+  opacity: .72;
+}
+
+.stamp-gallery__face:is([data-art="specimen"], [data-art="kensho"]) .stamp-gallery__flecks {
+  filter: grayscale(1) brightness(.72);
+}
+
+:is(.stamp-gallery__item[data-active], .stamp-gallery__preview-tilt)
+  .stamp-gallery__face:is([data-art="specimen"], [data-art="kensho"]) .stamp-gallery__flecks {
+  opacity: .47;
+}
+
+.stamp-gallery__item[data-active] .stamp-gallery__face[data-art="new-craft"] .stamp-gallery__flecks,
+.stamp-gallery__preview-tilt .stamp-gallery__face[data-art="new-craft"] .stamp-gallery__flecks {
+  opacity: .22;
+}
+
+.stamp-gallery__kensho {
+  display: flex;
+  flex-direction: column;
+  padding: 4% 2%;
+  text-transform: uppercase;
+  text-align: left;
+  font-weight: 500;
+  font-size: 8.9cqw;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.stamp-gallery__wordmark span {
+  display: block;
+  margin: 1.5% 0 0 19%;
+}
+
+.stamp-gallery__figures {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 11%;
+}
+
+.stamp-gallery__ring {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 1;
+  bottom: 10%;
+  right: 5%;
+  border: 10.5cqw solid #292925;
+  border-top-color: transparent;
+  border-radius: 50%;
+  rotate: 36deg;
+}
+
+.stamp-gallery__edition {
+  position: absolute;
+  bottom: 2%;
+  left: 2%;
+}
+
+.stamp-gallery__tag {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(100% + 12%);
+  translate: -50% 4px;
+  border-radius: 99px;
+  padding: .44em .95em .42em;
+  background: #1d1a15;
+  color: #f2ece0;
+  font-size: clamp(7px, .92cqw, 9px);
+  line-height: 1;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 185ms ease, translate 230ms var(--stamp-ease);
+}
+
+.stamp-gallery__item[data-active] .stamp-gallery__tag {
+  translate: -50% 0;
+  opacity: 1;
+}
+
+.stamp-gallery__dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  cursor: zoom-out;
+  background: transparent;
+  color: #a59e8c;
+}
+
+.stamp-gallery__dialog::backdrop {
+  background: transparent;
+}
+
+.stamp-gallery__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #211e19 0%, #211e19 63%, #181513 100%);
+}
+
+.stamp-gallery__destination {
+  position: absolute;
+  left: 47.2%;
+  top: 51.4%;
+  translate: -50% -50%;
+  width: min(clamp(220px, 32.4vw, 310px), calc(100vw - 48px), 53svh);
+  aspect-ratio: 318 / 394;
+}
+
+.stamp-gallery__preview-tilt {
+  filter: drop-shadow(0 13px 16px #08070654);
+}
+
+.stamp-gallery__preview-tilt .stamp-gallery__face[data-art="new-craft"] {
+  --paper-shade: #e4dbca;
+}
+
+.stamp-gallery__hint {
+  position: absolute;
+  inset: auto 0 7px;
+  margin: 0;
+  text-align: center;
+  color: #9c9587;
+  font-size: 8px;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .stamp-gallery__destination {
+    left: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-gallery__item,
+  .stamp-gallery__tilt,
+  .stamp-gallery__preview-tilt,
+  .stamp-gallery__tag,
+  .stamp-gallery__face[data-art="new-craft"] img,
+  .stamp-gallery__sampled-light,
+  .stamp-gallery__face::after,
+  .stamp-gallery__flecks {
+    transition: none;
+  }
+
+  .stamp-gallery__tilt,
+  .stamp-gallery__preview-tilt {
+    transform: none;
+  }
+}
