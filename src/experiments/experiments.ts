@@ -51,6 +51,7 @@ export const experiments = [
   { name: "Tideline Cloth Poster", path: "/experiments/red-cloth-poster", category: "animations", Component: lazy(() => import("./red-cloth-poster/RedClothPoster")) },
   { name: "Tear-Off Boarding Pass", path: "/experiments/tear-off-boarding-pass", category: "cards", Component: lazy(() => import("./tear-off-boarding-pass/TearOffBoardingPass")) },
   { name: "Contact Highlight Card", path: "/experiments/contact-highlight-card", category: "cards", Component: lazy(() => import("./contact-highlight-card/ContactHighlightCard")) },
+  { name: "Archive Folder Stack", path: "/experiments/archive-folder-stack", category: "cards", Component: lazy(() => import("./archive-folder-stack/ArchiveFolderStack")) },
 ] satisfies {
   name: string;
   path: string;

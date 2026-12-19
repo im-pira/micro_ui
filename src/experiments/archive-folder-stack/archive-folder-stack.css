@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
+
+@property --extra {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.afs-stage {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 46%, #ffffff 0%, #fbfbfc 55%, #f1f1f4 100%);
+}
+
+.afs {
+  --w: min(560px, calc(100vw - 32px));
+  --pitch: 35px;
+  --tab-h: 29px;
+  --open: 108px;
+  --rest: 118px;
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  width: var(--w);
+  /* Fixed height (idle stack + half the open growth) keeps the group centered in both states. */
+  height: calc(var(--n, 7) * var(--pitch) + var(--rest) + var(--tab-h) + var(--open) / 2);
+  -webkit-font-smoothing: antialiased;
+}
+
+.afs__stack {
+  position: relative;
+  filter: drop-shadow(0 3px 4px #1a1a2e24)
+    drop-shadow(0 18px 22px #1a1a2e20)
+    drop-shadow(0 35px 44px #1a1a2e16);
+}
+
+.afs__card {
+  --extra: 0px;
+  --tab-top: color-mix(in srgb, var(--c), black 12%);
+  --face-edge: color-mix(in srgb, var(--c), black 18%);
+  --face-mid: color-mix(in srgb, var(--c), black 12%);
+  --face-bottom: color-mix(in srgb, var(--c), black 25%);
+  position: relative;
+  height: calc(var(--pitch) + var(--extra));
+  transition: --extra .55s var(--ease);
+}
+
+.afs__card[data-dark-ink] {
+  --tab-top: color-mix(in srgb, var(--c), white 13%);
+  --face-edge: color-mix(in srgb, var(--c), white 7%);
+  --face-mid: var(--c);
+  --face-bottom: var(--c);
+}
+
+.afs__card[data-open] {
+  --extra: var(--open);
+}
+
+.afs__card[data-last] {
+  --extra: var(--rest);
+}
+
+.afs__body {
+  position: absolute;
+  top: var(--tab-h);
+  right: 0;
+  left: 0;
+  height: calc(var(--pitch) + var(--extra));
+  border-radius: 5px 5px 0 0;
+  background:
+    linear-gradient(105deg, #fff0 24%, #00000014),
+    linear-gradient(180deg, var(--face-edge) 0, var(--face-mid) 27px, var(--face-bottom) 100%);
+  box-shadow:
+    0 -4px 10px #1a1a2e2e,
+    0 -1px 2px #1a1a2e30,
+    inset 0 1px 0 #ffffff38,
+    inset 1px 0 0 #ffffff17,
+    inset -1px 0 0 #00000024;
+}
+
+.afs__card[data-last] .afs__body {
+  border-radius: 5px 5px 13px 13px;
+  box-shadow:
+    0 -4px 10px #1a1a2e2e,
+    0 -1px 2px #1a1a2e30,
+    inset 0 1px 0 #ffffff38,
+    inset 1px 0 0 #ffffff17,
+    inset -1px 0 0 #00000024,
+    inset 0 -2px 0 #00000024;
+}
+
+.afs__note {
+  position: absolute;
+  top: 19px;
+  right: 5%;
+  left: 5%;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  overflow: hidden;
+  align-items: start;
+  color: var(--ink);
+  font: 400 10px/1.55 "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: .01em;
+  opacity: 0;
+  transition: opacity .15s linear;
+}
+
+.afs__note p {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.afs__card[data-open] .afs__note,
+.afs__card[data-last] .afs__note {
+  opacity: 1;
+  transition: opacity .35s linear .16s;
+}
+
+.afs__tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32%;
+  height: calc(var(--tab-h) + 1px);
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  filter: drop-shadow(0 -2px 3px #1a1a2e2b);
+}
+
+.afs__tab[data-slot="0"] {
+  left: 1%;
+}
+
+.afs__tab[data-slot="1"] {
+  left: 34%;
+}
+
+.afs__tab[data-slot="2"] {
+  left: 67%;
+}
+
+.afs__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.afs__tab-crown {
+  stop-color: var(--tab-top);
+}
+
+.afs__tab-seam {
+  stop-color: var(--face-edge);
+}
+
+.afs__tab-edge {
+  fill: none;
+  stroke: #ffffff45;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.afs__label {
+  position: absolute;
+  inset: 2px 0 0;
+  display: grid;
+  place-items: center;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: clamp(10px, 2.9vw, 13px);
+  font-weight: 500;
+  letter-spacing: .01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.afs__tab:focus-visible {
+  outline: 2px solid #1a1a2e;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (max-width: 440px) {
+  .afs__note {
+    top: 15px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 9px;
+    font-size: 9px;
+  }
+
+  .afs__note time {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afs__card,
+  .afs__note {
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}
